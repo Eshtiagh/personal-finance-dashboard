@@ -1,0 +1,80 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'README.md'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p _apk_build/www
+          if [ -f package.json ] && grep -q '"build"' package.json; then
+            npm ci || npm install
+            npm run build
+            if [ -d dist ]; then
+              cp -r dist/. _apk_build/www/
+            elif [ -d build ]; then
+              cp -r build/. _apk_build/www/
+            fi
+          else
+            find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name '_apk_build' -exec cp -r {} _apk_build/www/ \;
+          fi
+          ls -la _apk_build/www
+
+      - name: Initialize Capacitor Android project
+        working-directory: _apk_build
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "io.github.eshtiagh.personalfinance",
+            "appName": "مدیریت مالی شخصی",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+          npx cap add android
+
+      - name: Configure Android permissions (Voice & Notifications)
+        working-directory: _apk_build
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application|' "$MANIFEST"
+
+      - name: Build Android APK with Gradle
+        working-directory: _apk_build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../personal-finance-android.apk
+
+      - name: Upload downloadable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-finance-android-apk
+          path: personal-finance-android.apk
+          retention-days: 30
