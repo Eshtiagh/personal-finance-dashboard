@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="داشبورد جامع مدیریت مالی شخصی، بودجه‌بندی ۵۰/۳۰/۲۰، تقویم شمسی، ثبت صوتی و همگام‌سازی با گوگل‌شیت" />
+  <meta name="theme-color" content="#0f1e36" />
   <title>سیستم جامع مدیریت مالی شخصی و بودجه‌بندی</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
@@ -1536,6 +1537,107 @@
     }
     .sidebar-overlay.show { display: block; }
 
+    .formatted-number {
+      direction: ltr;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+
+
+    /* ==================== LOANS MANAGEMENT ==================== */
+    .loans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .loan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+    .loan-card:hover { transform: translateY(-2px); }
+    .loan-card.settled { border-top-color: var(--success); opacity: 0.92; }
+    .loan-card.near-end { border-top-color: var(--warning); }
+
+    .loan-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .loan-card-title { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .loan-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .loan-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .loan-meta-item span { display: block; color: var(--text-muted); font-size: 11px; }
+    .loan-meta-item strong { color: var(--text); font-weight: 700; }
+
+    .loan-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .loan-actions .btn { flex: 1; justify-content: center; min-width: 96px; }
+
+
+    /* ==================== CHECKS & COMMITMENT FILTERS ==================== */
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-pill-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-accent);
+      border-color: #93c5fd;
+    }
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--warning);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-card.cleared { border-top-color: var(--success); opacity: 0.9; }
+    .check-card.overdue { border-top-color: var(--danger); }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -1602,12 +1704,11 @@
           </span>
         </button>
 
-        <button class="nav-tab" data-tab="reminders" data-title="جدول تعهدات و یادآوری اقساط" data-subtitle="زمان‌بندی واریز اقساط، وام‌ها و چک‌های صادره با هشدار سررسید">
+        <button class="nav-tab" data-tab="loans" data-title="مدیریت بدهی‌ها" data-subtitle="مدیریت یکپارچه وام‌ها و چک‌های صادره، درصد پیشرفت، مانده بر اساس اقساط و جدول استهلاک">
           <span class="nav-tab-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            <span>تعهدات و یادآوری اقساط</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg>
+            <span>مدیریت بدهی‌ها</span>
           </span>
-          <span class="alert-count-badge" id="reminderTabCount">0</span>
         </button>
 
         <button class="nav-tab" data-tab="report" data-title="گزارش جامع مالی" data-subtitle="رتبه‌بندی ۳ دسته پرهزینه، نقدینگی مورد نیاز و راهکارهای اصلاح بودجه">
@@ -1633,12 +1734,12 @@
       </nav>
       <div class="sidebar-section-label">ابزارها و مدیریت داده</div>
       <div class="sidebar-footer">
-        <a class="side-action-btn" href="https://docs.google.com/spreadsheets/d/1RvuNLBtrAyU9E5AGCfVKvVznZpIgQBJB006rebN7bSU/edit" target="_blank" rel="noopener" style="text-decoration:none;">باز کردن گوگل‌شیت</a>
+        <a class="side-action-btn" id="sidebarSheetLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;" onclick="return handleOpenSheetLink(event)">باز کردن گوگل‌شیت</a>
         <button class="side-action-btn" onclick="openSheetModal()">تنظیمات اتصال شیت</button>
-        <button class="side-action-btn" onclick="exportBackupFile()">ذخیره پشتیبان</button>
+        <button class="side-action-btn" onclick="openBackupModal()">ذخیره پشتیبان</button>
         <label class="side-action-btn" style="cursor:pointer;">
           بازگردانی
-          <input type="file" id="importBackupInput" accept=".bak,.txt" style="display:none;" onchange="importBackupFile(event)" />
+          <input type="file" id="importBackupInput" accept=".bak,.json,.txt" style="display:none;" onchange="importBackupFile(event)" />
         </label>
         <button class="side-action-btn" onclick="window.print()">چاپ گزارش</button>
         <button class="side-action-btn" onclick="loadDemoData()">داده نمونه</button>
@@ -1678,14 +1779,14 @@
               <div class="notify-popover-list" id="notifyPopoverList"></div>
               <div class="notify-popover-foot">
                 <button type="button" class="btn btn-outline btn-sm" id="browserNotifyBtn" onclick="enableBrowserNotifications()">فعال‌سازی اعلان مرورگر</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="closeNotifyPopover(); switchTab('reminders');">جدول اقساط</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeNotifyPopover(); switchTab('loans');">جدول اقساط</button>
               </div>
             </div>
           </div>
-          <div class="date-pill clickable" onclick="openJalaliPickerFor('todayDateInput', this)" title="تغییر تاریخ مبنا از تقویم">
+          <div class="date-pill clickable" onclick="openTodayDatePicker(this)" title="تغییر تاریخ مبنا از تقویم">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>تاریخ امروز:</span>
-            <strong id="headerTodayLabel">1405/09/12</strong>
+            <strong id="headerTodayLabel">1405/10/01</strong>
           </div>
           <button class="btn btn-voice btn-sm no-print" onclick="quickVoiceEntry()">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -1762,7 +1863,7 @@
               </div>
               <div class="form-group">
                 <label>مبلغ (تومان)</label>
-                <input type="number" id="txAmount" class="form-control" required min="1" placeholder="مثلاً 350000" />
+                <input type="text" inputmode="numeric" id="txAmount" class="form-control formatted-number" required data-min="1" placeholder="مثلاً 350,000" />
               </div>
               <div class="form-group">
                 <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">افزودن تراکنش</button>
@@ -1791,8 +1892,20 @@
         <!-- Transactions Table -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">جدول تراکنش‌های جاری</div>
-            <div style="display:flex; gap:8px; align-items:center;" class="no-print">
+            <div class="card-title">جدول تراکنش‌های جاری <span id="txScopeLabel" style="font-size:12px; font-weight:600; color:var(--text-muted);"></span></div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" class="no-print">
+              <select id="dashboardMonthScope" class="form-control" style="width:auto;" onchange="renderAll()">
+                <option value="current_month">ماه جاری مبنا</option>
+                <option value="all">کل تاریخچه</option>
+              </select>
+              <input type="search" id="txSearchInput" class="form-control" style="width:170px;" placeholder="جستجو در شرح..." oninput="renderAll()" />
+              <select id="filterType" class="form-control" style="width:auto;" onchange="renderAll()">
+                <option value="all">همه انواع</option>
+                <option value="درآمد">درآمد</option>
+                <option value="هزینه">هزینه</option>
+                <option value="تعهد">تعهد</option>
+                <option value="پس‌انداز">پس‌انداز</option>
+              </select>
               <select id="filterGroup" class="form-control" style="width:auto;" onchange="renderAll()">
                 <option value="all">همه گروه‌های بودجه</option>
                 <option value="منابع ورودی">منابع ورودی (درآمد)</option>
@@ -1823,95 +1936,162 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: COMMITMENTS & REMINDERS ==================== -->
-      <section id="tab-reminders" class="tab-panel">
-        <div class="kpi-grid" id="reminderKpiGrid"></div>
+      <!-- ==================== TAB: DEBTS MANAGEMENT ==================== -->
+      <section id="tab-loans" class="tab-panel">
+        <div class="kpi-grid" id="loanKpiGrid"></div>
 
-        <div class="card no-print">
+        <div class="filter-pills-row no-print" id="commitmentFilterPills">
+          <button type="button" class="filter-pill-btn active" data-filter="all" onclick="setCommitmentFilter('all')">همه تعهدات</button>
+          <button type="button" class="filter-pill-btn" data-filter="loans" onclick="setCommitmentFilter('loans')">فقط وام‌ها</button>
+          <button type="button" class="filter-pill-btn" data-filter="checks" onclick="setCommitmentFilter('checks')">فقط چک‌های صادره</button>
+          <button type="button" class="filter-pill-btn" data-filter="due_soon" onclick="setCommitmentFilter('due_soon')">در آستانه سررسید / معوق</button>
+        </div>
+
+        <div class="card no-print" id="loanFormCard">
           <div class="card-header">
-            <div class="card-title">ثبت قسط، وام یا چک جدید برای یادآوری</div>
-            <div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-muted);">
-              <span>تاریخ مبنای امروز (شمسی):</span>
-              <div class="date-input-wrap" style="width:150px;">
-                <input type="text" id="todayDateInput" class="form-control jalali-input" style="padding:5px 8px 5px 34px; font-size:12.5px;" autocomplete="off" onchange="syncTodayLabel(); renderAll();" />
-                <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('todayDateInput', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
-              </div>
-            </div>
+            <div class="card-title">ثبت پرونده وام جدید</div>
+            <span style="font-size:12px; color:var(--text-muted);">مانده هر وام بر اساس «تعداد اقساط باقی‌مانده × مبلغ قسط» محاسبه می‌شود</span>
           </div>
-          <form id="debtForm" onsubmit="addManualDebt(event)">
+          <form id="loanForm" onsubmit="addLoan(event)">
             <div class="form-grid">
               <div class="form-group">
-                <label>عنوان تعهد / قسط</label>
-                <input type="text" id="debtTitle" class="form-control" required placeholder="مثلاً قسط وام مسکن / چک اجاره" />
+                <label>عنوان وام</label>
+                <input type="text" id="loanTitle" class="form-control" required placeholder="مثلاً وام مسکن / وام خودرو" />
               </div>
               <div class="form-group">
-                <label>نوع تعهد</label>
-                <select id="debtType" class="form-control">
-                  <option value="قسط وام">قسط وام</option>
-                  <option value="چک صادره">چک صادره</option>
-                  <option value="خرید اقساطی">خرید اقساطی</option>
+                <label>بانک / مؤسسه</label>
+                <input type="text" id="loanBank" class="form-control" placeholder="مثلاً مسکن / ملی / بلوبانک" />
+              </div>
+              <div class="form-group">
+                <label>نوع وام</label>
+                <select id="loanType" class="form-control">
+                  <option value="مرابحه">مرابحه</option>
+                  <option value="قرض‌الحسنه">قرض‌الحسنه</option>
+                  <option value="مسکن">مسکن</option>
+                  <option value="خودرو">خودرو</option>
+                  <option value="خرید کالا">خرید کالا</option>
+                  <option value="سایر">سایر</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>تاریخ سررسید (شمسی)</label>
+                <label>مبلغ اصل وام (تومان)</label>
+                <input type="text" inputmode="numeric" id="loanPrincipal" class="form-control formatted-number" required placeholder="مثلاً 300,000,000" />
+              </div>
+              <div class="form-group">
+                <label>تاریخ دریافت وام (شمسی)</label>
                 <div class="date-input-wrap">
-                  <input type="text" id="debtDue" class="form-control jalali-input" required placeholder="انتخاب از تقویم" autocomplete="off" />
-                  <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('debtDue', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+                  <input type="text" id="loanReceiveDate" class="form-control jalali-input" placeholder="انتخاب از تقویم" autocomplete="off" />
+                  <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('loanReceiveDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
                 </div>
               </div>
               <div class="form-group">
-                <label>مبلغ واریزی (تومان)</label>
-                <input type="number" id="debtMonthly" class="form-control" required min="1" placeholder="مثلاً 8500000" />
+                <label>تاریخ اولین قسط (شمسی)</label>
+                <div class="date-input-wrap">
+                  <input type="text" id="loanFirstDueDate" class="form-control jalali-input" required placeholder="انتخاب از تقویم" autocomplete="off" />
+                  <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('loanFirstDueDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>مدت بازپرداخت (ماه / تعداد قسط)</label>
+                <input type="number" id="loanMonths" class="form-control" required min="1" max="360" value="12" />
+              </div>
+              <div class="form-group">
+                <label>نرخ سود / کارمزد سالانه (%)</label>
+                <input type="number" id="loanRate" class="form-control" min="0" max="200" step="0.5" value="23" />
+              </div>
+              <div class="form-group">
+                <label>مبلغ هر قسط (تومان)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" inputmode="numeric" id="loanInstallment" class="form-control formatted-number" required placeholder="محاسبه یا ورود دستی" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="calcSuggestedLoanInstallment()" title="محاسبه قسط پیشنهادی" style="white-space:nowrap;">محاسبه</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>تعداد اقساط پرداخت‌شده تا امروز</label>
+                <input type="number" id="loanPaidCount" class="form-control" min="0" max="360" value="0" />
               </div>
               <div class="form-group">
                 <label>یادآوری از چند روز قبل؟</label>
-                <input type="number" id="debtRemindDays" class="form-control" value="5" min="1" max="30" />
+                <input type="number" id="loanRemindDays" class="form-control" min="1" max="30" value="5" />
               </div>
               <div class="form-group">
-                <label>کل باقیمانده بدهی (تومان)</label>
-                <input type="number" id="debtTotal" class="form-control" min="0" placeholder="اختیاری (برای برنامه تسویه بدهی)" />
-              </div>
-              <div class="form-group">
-                <label>نرخ سود سالانه (%)</label>
-                <input type="number" id="debtRate" class="form-control" min="0" max="200" step="0.5" placeholder="مثلاً 23" />
-              </div>
-              <div class="form-group">
-                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">افزودن به یادآوری</button>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">ثبت پرونده وام</button>
               </div>
             </div>
           </form>
         </div>
 
+        <div class="card no-print" id="checkFormCard">
+          <div class="card-header">
+            <div class="card-title">ثبت چک صادره جدید</div>
+            <span style="font-size:12px; color:var(--text-muted);">کنترل چک‌های در جریان، شماره صیادی و یادآوری تأمین موجودی</span>
+          </div>
+          <form id="checkForm" onsubmit="addCheck(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>در وجه / ذی‌نفع</label>
+                <input type="text" id="checkPayee" class="form-control" required placeholder="مثلاً مالک / پیمانکار / فروشگاه" />
+              </div>
+              <div class="form-group">
+                <label>شماره صیادی / چک</label>
+                <input type="text" id="checkNumber" class="form-control" style="direction:ltr; text-align:left;" placeholder="مثلاً 1405001234" />
+              </div>
+              <div class="form-group">
+                <label>بانک / شعبه</label>
+                <input type="text" id="checkBank" class="form-control" placeholder="مثلاً ملت / صادرات" />
+              </div>
+              <div class="form-group">
+                <label>مبلغ چک (تومان)</label>
+                <input type="text" inputmode="numeric" id="checkAmount" class="form-control formatted-number" required placeholder="مثلاً 25,000,000" />
+              </div>
+              <div class="form-group">
+                <label>تاریخ صدور (شمسی)</label>
+                <div class="date-input-wrap">
+                  <input type="text" id="checkIssueDate" class="form-control jalali-input" placeholder="انتخاب از تقویم" autocomplete="off" />
+                  <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('checkIssueDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>تاریخ سررسید (شمسی)</label>
+                <div class="date-input-wrap">
+                  <input type="text" id="checkDueDate" class="form-control jalali-input" required placeholder="انتخاب از تقویم" autocomplete="off" />
+                  <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('checkDueDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>یادآوری از چند روز قبل؟</label>
+                <input type="number" id="checkRemindDays" class="form-control" min="1" max="30" value="7" />
+              </div>
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">ثبت چک صادره</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="loansSectionHeader" style="font-size:14.5px; font-weight:800; color:var(--primary); margin:6px 0 12px;">پرونده وام‌ها (بخش بدهی‌های اقساطی)</div>
+        <div id="loansListContainer" class="loans-grid"></div>
+
+        <div id="checksSectionHeader" style="font-size:14.5px; font-weight:800; color:var(--primary); margin:6px 0 12px;">چک‌های صادره (بخش بدهی‌های تعهدی)</div>
+        <div id="checksListContainer" class="loans-grid"></div>
+
         <div class="card">
           <div class="card-header">
-            <div class="card-title">جدول زمان‌بندی و یادآوری واریز اقساط و تعهدات</div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" class="no-print">
-              <select id="debtFilter" class="form-control" style="width:auto;" onchange="renderAll()">
-                <option value="all">نمایش همه تعهدات</option>
-                <option value="due_soon">فقط سررسید نزدیک و معوق</option>
-                <option value="unpaid">فقط پرداخت‌نشده‌ها</option>
-                <option value="paid">فقط پرداخت‌شده‌ها</option>
-              </select>
-            </div>
+            <div class="card-title">شبیه‌ساز تسویه زودهنگام / واریز مازاد</div>
+            <span style="font-size:12px; color:var(--text-muted);">محاسبه اثر پرداخت اضافه بر تعداد اقساط باقی‌مانده</span>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ردیف</th>
-                  <th>عنوان قسط / تعهد</th>
-                  <th>نوع</th>
-                  <th>تاریخ سررسید واریز</th>
-                  <th>وضعیت یادآوری</th>
-                  <th>مبلغ واریزی (تومان)</th>
-                  <th>باقیمانده کل (تومان)</th>
-                  <th>نرخ سود</th>
-                  <th>وضعیت پرداخت</th>
-                  <th class="no-print">عملیات</th>
-                </tr>
-              </thead>
-              <tbody id="debtTableBody"></tbody>
-            </table>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>انتخاب وام</label>
+              <select id="simLoanSelect" class="form-control" onchange="renderLoanSimulator()"></select>
+            </div>
+            <div class="form-group">
+              <label>مبلغ واریز مازاد (تومان)</label>
+              <input type="text" inputmode="numeric" id="simExtraAmount" class="form-control formatted-number" value="10,000,000" oninput="renderLoanSimulator()" />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <div id="loanSimulatorResult" style="padding:10px 14px; background:var(--surface-alt); border:1px solid var(--border-soft); border-radius:10px; font-size:13px;"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1924,7 +2104,7 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span>فیلتر تاریخ برای گزارش‌گیری</span>
             </div>
-            <span class="report-filter-badge" id="reportFilterBadge">نمایش تمام تاریخ‌ها</span>
+<span class="report-filter-badge" id="reportFilterBadge">نمایش تمام تاریخ‌ها</span>
           </div>
           <div class="form-grid">
             <div class="form-group">
@@ -1933,6 +2113,7 @@
                 <option value="all">همه تاریخ‌ها</option>
                 <option value="single">یک تاریخ مشخص</option>
                 <option value="range">بازه تاریخی (از تاریخ تا تاریخ)</option>
+                <option value="month">یک ماه شمسی مشخص</option>
               </select>
             </div>
             <div class="form-group" id="reportSingleGroup" style="display:none;">
@@ -1955,6 +2136,10 @@
                 <input type="text" id="reportToDate" class="form-control jalali-input" placeholder="انتخاب از تقویم" autocomplete="off" onchange="renderReport(computeMetrics())" />
                 <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('reportToDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
               </div>
+            </div>
+            <div class="form-group" id="reportMonthGroup" style="display:none;">
+              <label>ماه شمسی (YYYY/MM)</label>
+              <input type="text" id="reportMonthInput" class="form-control" style="direction:ltr; text-align:left;" placeholder="مثلاً 1405/09" oninput="renderReport(computeMetrics())" />
             </div>
             <div class="form-group" style="display:flex; gap:8px;">
               <button type="button" class="btn btn-primary" style="flex:1; justify-content:center;" onclick="setReportToday()">گزارش امروز</button>
@@ -2013,7 +2198,7 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">لیست کامل سررسیدهای پیش‌رو (پرداخت‌نشده)</div>
+            <div class="card-title">سررسیدهای پیش‌رو (۳۰ روز آینده و معوق)</div>
             <div id="upcomingTotalBadge" style="font-weight:800; color:var(--danger);"></div>
           </div>
           <div class="table-wrap">
@@ -2131,11 +2316,11 @@
             </div>
             <div class="form-group">
               <label>مبلغ هدف (تومان)</label>
-              <input type="number" id="goalAmount" class="form-control" value="45000000" min="100000" step="500000" oninput="renderGoalPlanner()" />
+              <input type="text" inputmode="numeric" id="goalAmount" class="form-control formatted-number" value="45,000,000" oninput="renderGoalPlanner()" />
             </div>
             <div class="form-group">
               <label>مازاد ماهانه دستی (اختیاری)</label>
-              <input type="number" id="goalManualSurplus" class="form-control" placeholder="خودکار از تراز خالص" oninput="renderGoalPlanner()" />
+              <input type="text" inputmode="numeric" id="goalManualSurplus" class="form-control formatted-number" placeholder="خودکار از تراز خالص" oninput="renderGoalPlanner()" />
             </div>
           </div>
         </div>
@@ -2179,7 +2364,15 @@
         <button type="button" class="notify-close-btn" onclick="closeSheetModal()" aria-label="بستن">&times;</button>
       </div>
 
-      <div class="sheet-status-pill" id="sheetConnStatus">متصل به گوگل‌شیت «مدیریت مالی شخصی»</div>
+      <div class="sheet-status-pill" id="sheetConnStatus">گوگل‌شیت تنظیم نشده است</div>
+
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>لینک یا شناسه گوگل‌شیت (برای خواندن مستقیم CSV)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="sheetIdInput" class="form-control" style="direction:ltr; text-align:left;" placeholder="https://docs.google.com/spreadsheets/d/.../edit" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="saveSheetConfig()">ذخیره</button>
+        </div>
+      </div>
 
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
         با کلیک روی دکمه همگام‌سازی در نوار بالا، آخرین اطلاعات برگه‌های <strong>«تراکنش‌ها»</strong> و <strong>«تعهدات و اقساط»</strong> مستقیماً از گوگل‌شیت شما خوانده می‌شود.
@@ -2187,7 +2380,7 @@
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
         <button type="button" class="btn btn-primary btn-sm" onclick="syncFromGoogleSheet(true)">دریافت الان از گوگل‌شیت</button>
-        <a class="btn btn-outline btn-sm" href="https://docs.google.com/spreadsheets/d/1RvuNLBtrAyU9E5AGCfVKvVznZpIgQBJB006rebN7bSU/edit" target="_blank" rel="noopener" style="text-decoration:none;">مشاهده گوگل‌شیت</a>
+        <a class="btn btn-outline btn-sm" id="modalSheetLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;" onclick="return handleOpenSheetLink(event)">مشاهده گوگل‌شیت</a>
       </div>
 
       <div style="padding-top:14px; border-top:1px solid var(--border-soft);">
@@ -2210,6 +2403,197 @@
       </div>
     </div>
   </div>
+
+    <!-- Backup Format Modal -->
+    <div id="backupModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeBackupModal()">
+      <div class="modal-box" style="width:460px;">
+        <div class="modal-head">
+          <h3>انتخاب فرمت ذخیره پشتیبان</h3>
+          <button type="button" class="notify-close-btn" onclick="closeBackupModal()" aria-label="بستن">&times;</button>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+          فرمت مورد نظر خود را برای ذخیره پشتیبان انتخاب کنید:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-primary" style="justify-content:space-between;" onclick="exportBackupByFormat('excel')">
+            <span>خروجی اکسل</span>
+            <span style="font-size:11.5px; opacity:0.9;">.xlsx</span>
+          </button>
+          <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="exportBackupByFormat('bak')">
+            <span>فایل پشتیبان استاندارد قابل بازگردانی</span>
+            <span style="font-size:11.5px; opacity:0.8;">.bak</span>
+          </button>
+          <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="exportBackupByFormat('json')">
+            <span>فایل داده ساختاریافته</span>
+            <span style="font-size:11.5px; opacity:0.8;">.json</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loan Schedule Modal -->
+    <div id="loanScheduleModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeLoanScheduleModal()">
+      <div class="modal-box" style="width:760px;">
+        <div class="modal-head">
+          <h3 id="loanScheduleModalTitle">جدول اقساط وام</h3>
+          <button type="button" class="notify-close-btn" onclick="closeLoanScheduleModal()" aria-label="بستن">&times;</button>
+        </div>
+        <div id="loanScheduleSummary" style="margin-bottom:14px; font-size:13px; color:var(--text-muted);"></div>
+        <div class="table-wrap" style="max-height:58vh; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>شماره قسط</th>
+                <th>تاریخ سررسید</th>
+                <th>مبلغ قسط (تومان)</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="loanScheduleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Loan Modal -->
+    <div id="editLoanModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeEditLoanModal()">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>ویرایش پرونده وام</h3>
+          <button type="button" class="notify-close-btn" onclick="closeEditLoanModal()" aria-label="بستن">&times;</button>
+        </div>
+        <form id="editLoanForm" onsubmit="saveEditedLoan(event)">
+          <input type="hidden" id="editLoanId" />
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="form-group">
+              <label>عنوان وام</label>
+              <input type="text" id="editLoanTitle" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>بانک / مؤسسه</label>
+              <input type="text" id="editLoanBank" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>مبلغ هر قسط (تومان)</label>
+              <input type="text" inputmode="numeric" id="editLoanInstallment" class="form-control formatted-number" required />
+            </div>
+            <div class="form-group">
+              <label>تعداد کل اقساط</label>
+              <input type="number" id="editLoanTotalMonths" class="form-control" min="1" max="360" required />
+            </div>
+            <div class="form-group">
+              <label>اقساط پرداخت‌شده</label>
+              <input type="number" id="editLoanPaidCount" class="form-control" min="0" max="360" required />
+            </div>
+            <div class="form-group">
+              <label>نرخ سود سالانه (%)</label>
+              <input type="number" id="editLoanRate" class="form-control" min="0" max="200" step="0.5" />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>تاریخ اولین قسط (شمسی)</label>
+              <div class="date-input-wrap">
+                <input type="text" id="editLoanFirstDueDate" class="form-control jalali-input" autocomplete="off" />
+                <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('editLoanFirstDueDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:18px;">
+            <button type="button" class="btn btn-outline" onclick="closeEditLoanModal()">انصراف</button>
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Check Modal -->
+    <div id="editCheckModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeEditCheckModal()">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>ویرایش چک صادره</h3>
+          <button type="button" class="notify-close-btn" onclick="closeEditCheckModal()" aria-label="بستن">&times;</button>
+        </div>
+        <form id="editCheckForm" onsubmit="saveEditedCheck(event)">
+          <input type="hidden" id="editCheckId" />
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="form-group">
+              <label>در وجه / ذی‌نفع</label>
+              <input type="text" id="editCheckPayee" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>شماره صیادی / چک</label>
+              <input type="text" id="editCheckNumber" class="form-control" style="direction:ltr; text-align:left;" />
+            </div>
+            <div class="form-group">
+              <label>بانک / شعبه</label>
+              <input type="text" id="editCheckBank" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>مبلغ چک (تومان)</label>
+              <input type="text" inputmode="numeric" id="editCheckAmount" class="form-control formatted-number" required />
+            </div>
+            <div class="form-group">
+              <label>تاریخ سررسید (شمسی)</label>
+              <div class="date-input-wrap">
+                <input type="text" id="editCheckDueDate" class="form-control jalali-input" autocomplete="off" />
+                <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('editCheckDueDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>وضعیت چک</label>
+              <select id="editCheckStatus" class="form-control">
+                <option value="pending">در جریان (پاس‌نشده)</option>
+                <option value="cleared">پاس‌شده</option>
+                <option value="bounced">برگشتی</option>
+                <option value="cancelled">عودت / ابطال‌شده</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:18px;">
+            <button type="button" class="btn btn-outline" onclick="closeEditCheckModal()">انصراف</button>
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Transaction Modal -->
+    <div id="editTxModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeEditTxModal()">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>ویرایش تراکنش</h3>
+          <button type="button" class="notify-close-btn" onclick="closeEditTxModal()" aria-label="بستن">&times;</button>
+        </div>
+        <form id="editTxForm" onsubmit="saveEditedTransaction(event)">
+          <input type="hidden" id="editTxId" />
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="form-group">
+              <label>تاریخ (شمسی)</label>
+              <div class="date-input-wrap">
+                <input type="text" id="editTxDate" class="form-control jalali-input" autocomplete="off" />
+                <button type="button" class="date-input-icon" onclick="openJalaliPickerFor('editTxDate', this)" aria-label="باز کردن تقویم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>مبلغ (تومان)</label>
+              <input type="text" inputmode="numeric" id="editTxAmount" class="form-control formatted-number" required />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>شرح تراکنش</label>
+              <input type="text" id="editTxDesc" class="form-control" required />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>دسته‌بندی استاندارد</label>
+              <select id="editTxCategory" class="form-control" required></select>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:18px;">
+            <button type="button" class="btn btn-outline" onclick="closeEditTxModal()">انصراف</button>
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
   <div id="jalaliPicker" class="jalali-picker no-print"></div>
   <div id="notifyStack" class="notify-stack no-print"></div>
@@ -2244,16 +2628,53 @@
     // ==================== JALALI DATE HELPERS ====================
     function getTodayJalali() {
       try {
+        const now = new Date();
         const parts = new Intl.DateTimeFormat('en-US-u-ca-persian', {
           year: 'numeric', month: '2-digit', day: '2-digit'
-        }).formatToParts(new Date());
-        const y = parts.find(p => p.type === 'year').value;
-        const m = parts.find(p => p.type === 'month').value;
-        const d = parts.find(p => p.type === 'day').value;
-        return `${y}/${m}/${d}`;
-      } catch (e) {
-        return '1405/09/12';
+        }).formatToParts(now);
+        const y = toEnDigits(parts.find(p => p.type === 'year').value).padStart(4, '0');
+        const m = toEnDigits(parts.find(p => p.type === 'month').value).padStart(2, '0');
+        const d = toEnDigits(parts.find(p => p.type === 'day').value).padStart(2, '0');
+        const formatted = `${y}/${m}/${d}`;
+        if (/^1[34]\d{2}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])$/.test(formatted)) {
+          return formatted;
+        }
+      } catch (e) {}
+      const now = new Date();
+      const utcNow = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const nowruz1405 = Date.UTC(2026, 2, 21);
+      let jy = 1405;
+      let diffDays = Math.floor((utcNow - nowruz1405) / 86400000);
+      while (diffDays < 0) {
+        jy -= 1;
+        diffDays += isJalaliLeap(jy) ? 366 : 365;
       }
+      while (diffDays >= (isJalaliLeap(jy) ? 366 : 365)) {
+        diffDays -= isJalaliLeap(jy) ? 366 : 365;
+        jy += 1;
+      }
+      let jm = 1;
+      while (jm <= 12 && diffDays >= jalaliMonthLength(jy, jm)) {
+        diffDays -= jalaliMonthLength(jy, jm);
+        jm += 1;
+      }
+      return formatJalaliParts(jy, jm, diffDays + 1);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return Date.now() + '_' + Math.random().toString(36).slice(2, 9);
     }
 
     function jalaliToDayNumber(dateStr) {
@@ -2261,13 +2682,12 @@
       const clean = toEnDigits(String(dateStr)).trim().replace(/-/g, '/');
       const m = clean.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
       if (!m) return null;
-      const y = parseInt(m[1], 10);
-      const mo = parseInt(m[2], 10);
-      const d = parseInt(m[3], 10);
-      if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-      const leapYears = Math.floor((y - 1) / 4);
-      const daysBeforeMonth = mo <= 6 ? (mo - 1) * 31 : (6 * 31 + (mo - 7) * 30);
-      return (y - 1) * 365 + leapYears + daysBeforeMonth + d;
+      const jy = parseInt(m[1], 10);
+      const jm = parseInt(m[2], 10);
+      const jd = parseInt(m[3], 10);
+      if (jm < 1 || jm > 12 || jd < 1 || jd > 31) return null;
+      const g = jalaliToGregorian(jy, jm, jd);
+      return Math.floor(Date.UTC(g.gy, g.gm - 1, g.gd) / 86400000);
     }
 
     function addDaysToJalali(dateStr, offsetDays) {
@@ -2277,16 +2697,15 @@
       let y = parseInt(m[1], 10);
       let mo = parseInt(m[2], 10);
       let d = parseInt(m[3], 10) + offsetDays;
-      const monthLen = (mm) => (mm <= 6 ? 31 : (mm <= 11 ? 30 : 29));
-      while (d > monthLen(mo)) {
-        d -= monthLen(mo);
+      while (d > jalaliMonthLength(y, mo)) {
+        d -= jalaliMonthLength(y, mo);
         mo++;
         if (mo > 12) { mo = 1; y++; }
       }
       while (d < 1) {
         mo--;
         if (mo < 1) { mo = 12; y--; }
-        d += monthLen(mo);
+        d += jalaliMonthLength(y, mo);
       }
       return `${y}/${String(mo).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
     }
@@ -2295,7 +2714,7 @@
       if (debt.paid) {
         return { code: 'paid', label: 'تسویه‌شده', badge: 'badge-paid', rowClass: '', diff: 9999 };
       }
-      const todayStr = document.getElementById('todayDateInput')?.value || getTodayJalali();
+      const todayStr = document.getElementById('todayDateInput')?.value || document.getElementById('headerTodayLabel')?.textContent || getTodayJalali();
       const todayNum = jalaliToDayNumber(todayStr);
       const dueNum = jalaliToDayNumber(debt.dueDate);
       if (todayNum === null || dueNum === null) {
@@ -2310,32 +2729,100 @@
     }
 
     function syncTodayLabel() {
-      const val = document.getElementById('todayDateInput').value || getTodayJalali();
-      document.getElementById('headerTodayLabel').textContent = val;
+      const el = document.getElementById('todayDateInput');
+      const val = (el && el.value) || document.getElementById('headerTodayLabel')?.textContent || getTodayJalali();
+      const hdr = document.getElementById('headerTodayLabel');
+      if (hdr) hdr.textContent = val;
+    }
+
+    function openTodayDatePicker(anchorEl) {
+      let el = document.getElementById('todayDateInput');
+      if (!el) {
+        el = document.createElement('input');
+        el.type = 'hidden';
+        el.id = 'todayDateInput';
+        el.value = document.getElementById('headerTodayLabel')?.textContent || getTodayJalali();
+        el.addEventListener('change', () => {
+          syncTodayLabel();
+          renderAll();
+        });
+        document.body.appendChild(el);
+      }
+      openJalaliPickerFor('todayDateInput', anchorEl);
     }
 
     // ==================== STATE ====================
     const STORAGE_KEY = 'personal_finance_pro_v4';
-    let state = { transactions: [], debts: [] };
+    let state = { transactions: [], debts: [], loans: [], checks: [], updatedAt: 0 };
 
     function buildDemoData() {
       const today = getTodayJalali();
       return {
+        updatedAt: Date.now(),
         transactions: [
-          { id: 1, date: addDaysToJalali(today, -10), desc: 'حقوق ماهانه شرکت', category: 'حقوق و درآمد', group: 'منابع ورودی', type: 'درآمد', amount: 45000000, needsConfirm: false },
-          { id: 2, date: addDaysToJalali(today, -9), desc: 'اجاره منزل و شارژ', category: 'مسکن و قبوض', group: 'نیازهای ضروری', type: 'هزینه', amount: 11000000, needsConfirm: false },
-          { id: 3, date: addDaysToJalali(today, -7), desc: 'خرید سوپرمارکت و میوه', category: 'خرید روزمره و سوپرمارکت', group: 'نیازهای ضروری', type: 'هزینه', amount: 4200000, needsConfirm: false },
-          { id: 4, date: addDaysToJalali(today, -5), desc: 'قسط وام مسکن', category: 'قسط وام', group: 'تعهدات مالی و بدهی‌ها', type: 'تعهد', amount: 8500000, needsConfirm: false },
-          { id: 5, date: addDaysToJalali(today, -4), desc: 'بنزین و سرویس اسنپ', category: 'حمل‌ونقل', group: 'نیازهای ضروری', type: 'هزینه', amount: 1600000, needsConfirm: false },
-          { id: 6, date: addDaysToJalali(today, -3), desc: 'رستوران و کافه با دوستان', category: 'خوراک و رستوران', group: 'خواسته‌ها و سبک زندگی', type: 'هزینه', amount: 2800000, needsConfirm: false },
-          { id: 7, date: addDaysToJalali(today, -2), desc: 'خرید کفش ورزشی', category: 'خرید و پوشاک', group: 'خواسته‌ها و سبک زندگی', type: 'هزینه', amount: 3400000, needsConfirm: false },
-          { id: 8, date: addDaysToJalali(today, -1), desc: 'خرید صندوق طلا', category: 'سرمایه‌گذاری', group: 'پس‌انداز و سرمایه‌گذاری', type: 'پس‌انداز', amount: 5000000, needsConfirm: false }
+          { id: 1, date: addDaysToJalali(today, -12), desc: 'حقوق و کارمزد ماهانه', category: 'حقوق و درآمد', group: 'منابع ورودی', type: 'درآمد', amount: 52000000, needsConfirm: false },
+          { id: 2, date: addDaysToJalali(today, -10), desc: 'اجاره آپارتمان و شارژ', category: 'مسکن و قبوض', group: 'نیازهای ضروری', type: 'هزینه', amount: 14500000, needsConfirm: false },
+          { id: 3, date: addDaysToJalali(today, -8), desc: 'خرید ماهانه سوپرمارکت و پروتئین', category: 'خرید روزمره و سوپرمارکت', group: 'نیازهای ضروری', type: 'هزینه', amount: 6400000, needsConfirm: false },
+          { id: 4, date: addDaysToJalali(today, -6), desc: 'قسط وام مرابحه خرید خودرو', category: 'قسط وام', group: 'تعهدات مالی و بدهی‌ها', type: 'تعهد', amount: 9200000, needsConfirm: false },
+          { id: 5, date: addDaysToJalali(today, -5), desc: 'سوخت، عوارض و اسنپ', category: 'حمل‌ونقل', group: 'نیازهای ضروری', type: 'هزینه', amount: 2100000, needsConfirm: false },
+          { id: 6, date: addDaysToJalali(today, -3), desc: 'کافه و شام خانوادگی', category: 'خوراک و رستوران', group: 'خواسته‌ها و سبک زندگی', type: 'هزینه', amount: 3100000, needsConfirm: false },
+          { id: 7, date: addDaysToJalali(today, -2), desc: 'خرید پالتو و لباس زمستانی', category: 'خرید و پوشاک', group: 'خواسته‌ها و سبک زندگی', type: 'هزینه', amount: 4800000, needsConfirm: false },
+          { id: 8, date: addDaysToJalali(today, -1), desc: 'واریز به صندوق درآمد ثابت و طلا', category: 'سرمایه‌گذاری', group: 'پس‌انداز و سرمایه‌گذاری', type: 'پس‌انداز', amount: 8000000, needsConfirm: false }
         ],
-        debts: [
-          { id: 101, title: 'قسط وام مسکن', type: 'قسط وام', dueDate: addDaysToJalali(today, -5), monthly: 8500000, totalRemaining: 240000000, rate: 18, remindDays: 5, paid: true },
-          { id: 102, title: 'خرید اقساطی اسنپ‌پی', type: 'خرید اقساطی', dueDate: today, monthly: 2500000, totalRemaining: 7500000, rate: 0, remindDays: 5, paid: false },
-          { id: 103, title: 'وام خرید کالا (بلوبانک)', type: 'قسط وام', dueDate: addDaysToJalali(today, 3), monthly: 3200000, totalRemaining: 32000000, rate: 23, remindDays: 5, paid: false },
-          { id: 104, title: 'چک صیادی تعمیرات خودرو', type: 'چک صادره', dueDate: addDaysToJalali(today, 14), monthly: 4500000, totalRemaining: 4500000, rate: 30, remindDays: 7, paid: false }
+        debts: [],
+        loans: [
+          {
+            id: 'loan_sample_1',
+            title: 'وام مرابحه خرید خودرو',
+            bank: 'بانک ملت',
+            type: 'خودرو',
+            principal: 180000000,
+            receiveDate: addDaysToJalali(today, -150),
+            firstDueDate: addDaysToJalali(today, -120),
+            totalMonths: 24,
+            paidCount: 5,
+            installmentAmount: 9200000,
+            rate: 23,
+            remindDays: 5
+          },
+          {
+            id: 'loan_sample_2',
+            title: 'تسهیلات قرض‌الحسنه ضروری',
+            bank: 'بانک رسالت',
+            type: 'قرض‌الحسنه',
+            principal: 70000000,
+            receiveDate: addDaysToJalali(today, -270),
+            firstDueDate: addDaysToJalali(today, -240),
+            totalMonths: 12,
+            paidCount: 8,
+            installmentAmount: 6100000,
+            rate: 4,
+            remindDays: 5
+          }
+        ],
+        checks: [
+          {
+            id: 'chk_sample_1',
+            payee: 'شرکت دکوراسیون پارسیان',
+            checkNumber: '4928173650',
+            bank: 'پاسارگاد',
+            amount: 22000000,
+            issueDate: addDaysToJalali(today, -20),
+            dueDate: addDaysToJalali(today, 6),
+            remindDays: 7,
+            status: 'pending'
+          },
+          {
+            id: 'chk_sample_2',
+            payee: 'دفتر فنی و مهندسی آریا',
+            checkNumber: '4928173912',
+            bank: 'سامان',
+            amount: 13500000,
+            issueDate: addDaysToJalali(today, -4),
+            dueDate: addDaysToJalali(today, 24),
+            remindDays: 7,
+            status: 'pending'
+          }
         ]
       };
     }
@@ -2392,6 +2879,41 @@
       return out.join(' ');
     }
 
+    function parseFormattedNumber(val) {
+      const cleaned = toEnDigits(String(val || '')).replace(/[^0-9.\-]/g, '');
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatLiveThousands(rawVal, allowNegative = false) {
+      let s = toEnDigits(String(rawVal || ''));
+      let sign = '';
+      if (allowNegative && s.trim().startsWith('-')) {
+        sign = '-';
+      }
+      const digitsOnly = s.replace(/[^0-9]/g, '');
+      if (!digitsOnly) return sign;
+      const formatted = Number(digitsOnly).toLocaleString('en-US');
+      return sign + formatted;
+    }
+
+    function attachNumberFormatters() {
+      document.querySelectorAll('.formatted-number').forEach(input => {
+        if (input.dataset.numBound) return;
+        input.dataset.numBound = '1';
+        const allowNegative = input.id === 'goalManualSurplus';
+        if (input.value) {
+          input.value = formatLiveThousands(input.value, allowNegative);
+        }
+        input.addEventListener('input', () => {
+          const formatted = formatLiveThousands(input.value, allowNegative);
+          if (input.value !== formatted) {
+            input.value = formatted;
+          }
+        });
+      });
+    }
+
     function fmt(num) {
       if (num === null || num === undefined || isNaN(num)) return '۰';
       return Math.round(num).toLocaleString('fa-IR');
@@ -2420,12 +2942,17 @@
     }
 
     function switchTab(tabName) {
+      if (!tabName) return;
+      const targetPanel = document.getElementById('tab-' + tabName);
+      if (!targetPanel) return;
       document.querySelectorAll('.nav-tab').forEach(b => {
         const isTarget = b.dataset.tab === tabName;
         b.classList.toggle('active', isTarget);
         if (isTarget) {
-          document.getElementById('pageTitle').textContent = b.dataset.title || '';
-          document.getElementById('pageSubtitle').textContent = b.dataset.subtitle || '';
+          const titleEl = document.getElementById('pageTitle');
+          const subEl = document.getElementById('pageSubtitle');
+          if (titleEl) titleEl.textContent = b.dataset.title || '';
+          if (subEl) subEl.textContent = b.dataset.subtitle || '';
         }
       });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
@@ -2433,7 +2960,12 @@
     }
 
     function saveState() {
+      state.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.transactions.length > 0 && state.transactions.length % 20 === 0 && !sessionStorage.getItem('pf_backup_reminded_' + state.transactions.length)) {
+        sessionStorage.setItem('pf_backup_reminded_' + state.transactions.length, '1');
+        showToast('یادآوری: تعداد تراکنش‌ها به مضرب ۲۰ رسید؛ تهیه فایل پشتیبان پیشنهاد می‌شود.');
+      }
       if (typeof pushToGoogleSheet === 'function' && getSheetWebAppUrl()) {
         pushToGoogleSheet(false);
       }
@@ -2443,8 +2975,17 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         try {
-          state = JSON.parse(raw);
-          return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.transactions) && Array.isArray(parsed.debts)) {
+            state = {
+              transactions: parsed.transactions,
+              debts: parsed.debts,
+              loans: Array.isArray(parsed.loans) ? parsed.loans : [],
+              checks: Array.isArray(parsed.checks) ? parsed.checks : [],
+              updatedAt: parsed.updatedAt || 0
+            };
+            return;
+          }
         } catch (e) {}
       }
       state = buildDemoData();
@@ -2462,8 +3003,8 @@
 
     function clearAllData() {
       if (!confirm('آیا از پاک کردن تمام تراکنش‌ها و تعهدات مطمئن هستید؟')) return;
-      state = { transactions: [], debts: [] };
-      saveState();
+      state = { transactions: [], debts: [], loans: [], checks: [], updatedAt: Date.now() };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       showToast('تمام داده‌ها پاک شدند.');
     }
@@ -2695,7 +3236,7 @@
       const date = document.getElementById('txDate').value.trim() || getTodayJalali();
       const desc = document.getElementById('txDesc').value.trim();
       const catName = document.getElementById('txCategory').value;
-      const amount = parseInt(toEnDigits(document.getElementById('txAmount').value), 10);
+      const amount = Math.round(parseFormattedNumber(document.getElementById('txAmount').value));
       if (!desc || !amount || amount <= 0) return;
 
       const cat = CATEGORY_MAP[catName] || CATEGORY_MAP['سایر'];
@@ -2718,22 +3259,77 @@
     }
 
     function deleteTransaction(id) {
-      state.transactions = state.transactions.filter(t => t.id !== id);
+      state.transactions = state.transactions.filter(t => String(t.id) !== String(id));
       saveState();
       renderAll();
+      showToast('تراکنش حذف شد.');
+    }
+
+    function openEditTxModal(id) {
+      const tx = state.transactions.find(t => String(t.id) === String(id));
+      if (!tx) return;
+
+      const catSelect = document.getElementById('editTxCategory');
+      catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.name}">${c.name} (${c.group})</option>`).join('');
+
+      document.getElementById('editTxId').value = String(tx.id);
+      document.getElementById('editTxDate').value = tx.date || getTodayJalali();
+      document.getElementById('editTxDesc').value = tx.desc || '';
+      catSelect.value = CATEGORY_MAP[tx.category] ? tx.category : 'سایر';
+      document.getElementById('editTxAmount').value = formatLiveThousands(tx.amount || 0);
+
+      attachNumberFormatters();
+      document.getElementById('editTxModal').classList.add('open');
+    }
+
+    function closeEditTxModal() {
+      const modal = document.getElementById('editTxModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function saveEditedTransaction(e) {
+      e.preventDefault();
+      const id = document.getElementById('editTxId').value;
+      const tx = state.transactions.find(t => String(t.id) === String(id));
+      if (!tx) return;
+
+      const date = document.getElementById('editTxDate').value.trim() || getTodayJalali();
+      const desc = document.getElementById('editTxDesc').value.trim();
+      const catName = document.getElementById('editTxCategory').value;
+      const amount = Math.round(parseFormattedNumber(document.getElementById('editTxAmount').value));
+
+      if (!desc || !amount || amount <= 0) {
+        showToast('لطفاً شرح و مبلغ معتبر وارد کنید.');
+        return;
+      }
+
+      const cat = CATEGORY_MAP[catName] || CATEGORY_MAP['سایر'];
+      tx.date = date;
+      tx.desc = desc;
+      tx.category = cat.name;
+      tx.group = cat.group;
+      tx.type = cat.type;
+      tx.amount = amount;
+      tx.needsConfirm = false;
+
+      closeEditTxModal();
+      saveState();
+      renderAll();
+      showToast('تراکنش با موفقیت ویرایش شد.');
     }
 
     function addManualDebt(e) {
       e.preventDefault();
-      const title = document.getElementById('debtTitle').value.trim();
-      const type = document.getElementById('debtType').value;
-      const dueDate = toEnDigits(document.getElementById('debtDue').value.trim()) || 'ثبت‌نشده';
-      const monthly = parseInt(toEnDigits(document.getElementById('debtMonthly').value), 10);
-      const remindDays = parseInt(toEnDigits(document.getElementById('debtRemindDays').value), 10) || 5;
-      const totalRaw = document.getElementById('debtTotal').value;
-      const totalRemaining = totalRaw ? parseInt(toEnDigits(totalRaw), 10) : monthly;
-      const rate = parseFloat(toEnDigits(document.getElementById('debtRate').value)) || 0;
+      const title = (document.getElementById('debtTitle')?.value || '').trim();
+      const type = document.getElementById('debtType')?.value || 'قسط وام';
+      const dueDate = toEnDigits((document.getElementById('debtDue')?.value || '').trim()) || 'ثبت‌نشده';
+      const monthly = Math.round(parseFormattedNumber(document.getElementById('debtMonthly')?.value || '0'));
+      const remindDays = parseInt(toEnDigits(document.getElementById('debtRemindDays')?.value || '5'), 10) || 5;
+      const totalRaw = document.getElementById('debtTotal')?.value || '';
+      const totalRemaining = totalRaw.trim() ? Math.round(parseFormattedNumber(totalRaw)) : monthly;
+      const rate = parseFloat(toEnDigits(document.getElementById('debtRate')?.value || '0')) || 0;
 
+      const recurringMonthly = document.getElementById('debtRecurringMonthly')?.checked ?? true;
       state.debts.push({
         id: Date.now(),
         title,
@@ -2743,11 +3339,14 @@
         totalRemaining,
         rate,
         remindDays,
+        recurringMonthly,
         paid: false
       });
 
-      document.getElementById('debtForm').reset();
-      document.getElementById('debtRemindDays').value = 5;
+      const debtFormEl = document.getElementById('debtForm');
+      if (debtFormEl) debtFormEl.reset();
+      const debtRemindEl = document.getElementById('debtRemindDays');
+      if (debtRemindEl) debtRemindEl.value = 5;
       saveState();
       renderAll();
       showToast('تعهد جدید به جدول یادآوری اضافه شد.');
@@ -2755,25 +3354,692 @@
     }
 
     function toggleDebtPaid(id) {
-      const d = state.debts.find(x => x.id === id);
+      const unified = getUnifiedDebtsList();
+      const d = unified.find(x => String(x.id) === String(id));
       if (!d) return;
-      d.paid = !d.paid;
+      const wasPaid = Boolean(d.paid);
+      const nextPaid = !wasPaid;
+
+      if (d.loanId) {
+        const loan = (state.loans || []).find(l => String(l.id) === String(d.loanId));
+        if (loan) {
+          const instNum = Math.max(1, parseInt(d.installmentNumber, 10) || 1);
+          const totalMonths = Math.max(1, parseInt(loan.totalMonths, 10) || 1);
+          if (nextPaid) {
+            loan.paidCount = Math.min(totalMonths, Math.max(loan.paidCount || 0, instNum));
+          } else {
+            loan.paidCount = Math.max(0, Math.min(loan.paidCount || 0, instNum - 1));
+          }
+          saveState();
+          renderAll();
+          showToast(nextPaid
+            ? `قسط ${instNum} وام «${loan.title}» ثبت شد و مدیریت وام آپدیت گردید.`
+            : `پرداخت قسط ${instNum} وام «${loan.title}» لغو شد و مدیریت وام آپدیت گردید.`);
+          return;
+        }
+      }
+
+      const manualIdx = (state.debts || []).findIndex(x => String(x.id) === String(id));
+      if (manualIdx === -1) return;
+      const target = state.debts[manualIdx];
+      target.paid = nextPaid;
+
+      if (nextPaid && target.dueDate && target.dueDate !== 'ثبت‌نشده') {
+        if (target.totalRemaining > 0) {
+          target.totalRemaining = Math.max(0, target.totalRemaining - (target.monthly || 0));
+        }
+        const isRecurring = target.recurringMonthly !== false;
+        const shouldCreateNext = isRecurring
+          ? true
+          : confirm(`پرداخت «${target.title}» ثبت شد. آیا قسط ماه بعد (۳۰ روز بعد) نیز ایجاد شود؟`);
+        if (shouldCreateNext) {
+          const nextDebt = {
+            id: uid(),
+            title: target.title,
+            type: target.type,
+            dueDate: addDaysToJalali(target.dueDate, 30),
+            monthly: target.monthly,
+            totalRemaining: target.totalRemaining > 0 ? target.totalRemaining : target.monthly,
+            rate: target.rate,
+            remindDays: target.remindDays || 5,
+            recurringMonthly: isRecurring,
+            paid: false
+          };
+          if (isRecurring) {
+            state.debts.splice(manualIdx, 1, nextDebt);
+          } else {
+            state.debts.push(nextDebt);
+          }
+          saveState();
+          renderAll();
+          showToast(`واریز «${target.title}» ثبت شد و قسط ماه بعد جایگزین گردید.`);
+          return;
+        }
+      }
+
       saveState();
       renderAll();
-      showToast(d.paid ? `پرداخت «${d.title}» ثبت شد.` : `وضعیت «${d.title}» به پرداخت‌نشده تغییر یافت.`);
+      showToast(nextPaid ? `پرداخت «${target.title}» ثبت شد.` : `وضعیت «${target.title}» به پرداخت‌نشده تغییر یافت.`);
+    }
+
+    function toggleDebtRecurring(id) {
+      const d = state.debts.find(x => x.id === id);
+      if (!d) return;
+      d.recurringMonthly = d.recurringMonthly === false ? true : false;
+      saveState();
+      renderAll();
+      showToast(d.recurringMonthly ? `تکرار ماهانه «${d.title}» فعال شد.` : `«${d.title}» به حالت یک‌باره تغییر یافت.`);
     }
 
     function deleteDebt(id) {
-      state.debts = state.debts.filter(d => d.id !== id);
+      state.debts = state.debts.filter(d => String(d.id) !== String(id));
       saveState();
       renderAll();
     }
 
+
+    // ==================== LOANS MANAGEMENT ENGINE ====================
+    function getLoanComputed(loan) {
+      const totalMonths = Math.max(1, parseInt(loan.totalMonths, 10) || 1);
+      const paidCount = Math.min(totalMonths, Math.max(0, parseInt(loan.paidCount, 10) || 0));
+      const remainingCount = totalMonths - paidCount;
+      const installment = Math.round(Number(loan.installmentAmount) || 0);
+      const totalRepay = totalMonths * installment;
+      const paidAmount = paidCount * installment;
+      const remainingAmount = remainingCount * installment;
+      const progressPct = totalMonths > 0 ? (paidCount / totalMonths) * 100 : 0;
+      const nextDueDate = remainingCount > 0 && loan.firstDueDate
+        ? addDaysToJalali(loan.firstDueDate, paidCount * 30)
+        : 'تسویه‌شده';
+      const payoffDate = loan.firstDueDate
+        ? addDaysToJalali(loan.firstDueDate, (totalMonths - 1) * 30)
+        : 'نامشخص';
+      return {
+        totalMonths, paidCount, remainingCount, installment,
+        totalRepay, paidAmount, remainingAmount, progressPct,
+        nextDueDate, payoffDate,
+        isSettled: remainingCount <= 0,
+        isNearEnd: remainingCount > 0 && remainingCount <= 2
+      };
+    }
+
+    function getLoanScheduleEntries(loan) {
+      const c = getLoanComputed(loan);
+      const entries = [];
+      for (let i = 0; i < c.totalMonths; i++) {
+        const instNum = i + 1;
+        const isPaid = i < c.paidCount;
+        const remainingForRow = isPaid
+          ? Math.max(0, (c.totalMonths - instNum) * c.installment)
+          : ((c.totalMonths - i) * c.installment);
+        const dueDate = loan.firstDueDate ? addDaysToJalali(loan.firstDueDate, i * 30) : 'ثبت‌نشده';
+        entries.push({
+          id: `debt_loan_${loan.id}_inst_${instNum}`,
+          loanId: String(loan.id),
+          installmentNumber: instNum,
+          title: `${loan.title} (قسط ${instNum} از ${c.totalMonths})`,
+          type: 'قسط وام',
+          dueDate,
+          monthly: c.installment,
+          totalRemaining: remainingForRow,
+          rate: loan.rate || 0,
+          remindDays: loan.remindDays || 5,
+          recurringMonthly: false,
+          paid: isPaid,
+          fromLoan: true
+        });
+      }
+      return entries;
+    }
+
+    function getUnifiedDebtsList() {
+      if (!Array.isArray(state.loans)) state.loans = [];
+      const loanEntries = [];
+      state.loans.forEach(l => loanEntries.push(...getLoanScheduleEntries(l)));
+      const manualDebts = (state.debts || []).filter(d => !d.loanId && !d.fromLoan);
+      return [...loanEntries, ...manualDebts];
+    }
+
+    function syncLoanToDebts(loan) {
+      syncAllLoansToDebts();
+    }
+
+    function syncAllLoansToDebts() {
+      state.debts = getUnifiedDebtsList();
+    }
+
+    function calcSuggestedLoanInstallment() {
+      const principal = parseFormattedNumber(document.getElementById('loanPrincipal').value);
+      const months = parseInt(document.getElementById('loanMonths').value, 10) || 0;
+      const annualRate = parseFloat(toEnDigits(document.getElementById('loanRate').value)) || 0;
+      if (!principal || principal <= 0 || !months || months <= 0) {
+        showToast('ابتدا مبلغ اصل وام و تعداد ماه بازپرداخت را وارد کنید.');
+        return;
+      }
+      let emi = 0;
+      if (annualRate <= 0) {
+        emi = principal / months;
+      } else {
+        const r = annualRate / 1200;
+        const factor = Math.pow(1 + r, months);
+        emi = (principal * r * factor) / (factor - 1);
+      }
+      document.getElementById('loanInstallment').value = formatLiveThousands(Math.round(emi));
+      showToast('مبلغ قسط پیشنهادی محاسبه شد (قابل ویرایش دستی).');
+    }
+
+    function addLoan(e) {
+      e.preventDefault();
+      const title = document.getElementById('loanTitle').value.trim();
+      const bank = document.getElementById('loanBank').value.trim() || 'نامشخص';
+      const type = document.getElementById('loanType').value;
+      const principal = Math.round(parseFormattedNumber(document.getElementById('loanPrincipal').value));
+      const receiveDate = document.getElementById('loanReceiveDate').value.trim() || getTodayJalali();
+      const firstDueDate = document.getElementById('loanFirstDueDate').value.trim() || addDaysToJalali(receiveDate, 30);
+      const totalMonths = Math.max(1, parseInt(toEnDigits(document.getElementById('loanMonths').value), 10) || 1);
+      const rate = parseFloat(toEnDigits(document.getElementById('loanRate').value)) || 0;
+      const installmentAmount = Math.round(parseFormattedNumber(document.getElementById('loanInstallment').value));
+      const paidCount = Math.min(totalMonths, Math.max(0, parseInt(toEnDigits(document.getElementById('loanPaidCount').value), 10) || 0));
+      const remindDays = Math.max(1, parseInt(toEnDigits(document.getElementById('loanRemindDays').value), 10) || 5);
+
+      if (!title || principal <= 0 || installmentAmount <= 0) {
+        showToast('لطفاً عنوان، مبلغ اصل وام و مبلغ هر قسط را معتبر وارد کنید.');
+        return;
+      }
+
+      if (!Array.isArray(state.loans)) state.loans = [];
+      const newLoan = {
+        id: 'loan_' + uid(),
+        title, bank, type, principal, receiveDate, firstDueDate,
+        totalMonths, paidCount, installmentAmount, rate, remindDays
+      };
+      state.loans.push(newLoan);
+      syncLoanToDebts(newLoan);
+
+      document.getElementById('loanForm').reset();
+      document.getElementById('loanMonths').value = 12;
+      document.getElementById('loanRate').value = 23;
+      document.getElementById('loanPaidCount').value = 0;
+      document.getElementById('loanRemindDays').value = 5;
+      saveState();
+      renderAll();
+      showToast(`پرونده وام «${title}» ثبت شد و قسط بعدی در تعهدات همگام گردید.`);
+    }
+
+    function payNextLoanInstallment(id) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      const calc = getLoanComputed(loan);
+      if (calc.isSettled) {
+        showToast('این وام قبلاً به‌طور کامل تسویه شده است.');
+        return;
+      }
+      loan.paidCount = calc.paidCount + 1;
+      if (confirm(`قسط ${loan.paidCount} وام «${loan.title}» ثبت شد. آیا مبلغ (${fmt(calc.installment)} تومان) در تراکنش‌های داشبورد نیز ثبت شود؟`)) {
+        state.transactions.push({
+          id: Date.now(),
+          date: getTodayJalali(),
+          desc: `قسط ${loan.paidCount} وام ${loan.title}`,
+          category: 'قسط وام',
+          group: 'تعهدات مالی و بدهی‌ها',
+          type: 'تعهد',
+          amount: calc.installment,
+          needsConfirm: false
+        });
+      }
+      syncLoanToDebts(loan);
+      saveState();
+      renderAll();
+      const updated = getLoanComputed(loan);
+      showToast(updated.isSettled
+        ? `آخرین قسط «${loan.title}» پرداخت شد و از تعهدات نیز تسویه گردید.`
+        : `قسط ${loan.paidCount} وام «${loan.title}» ثبت شد و جدول تعهدات آپدیت گردید.`);
+    }
+
+    function undoLoanInstallment(id) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      if ((loan.paidCount || 0) <= 0) return;
+      loan.paidCount = loan.paidCount - 1;
+      syncLoanToDebts(loan);
+      saveState();
+      renderAll();
+      showToast(`یک قسط از «${loan.title}» برگشت خورد و تعهدات همگام شد.`);
+    }
+
+    function deleteLoan(id) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      if (!confirm(`آیا از حذف پرونده وام «${loan.title}» و یادآوری‌های مرتبطش مطمئن هستید؟`)) return;
+      state.loans = state.loans.filter(l => String(l.id) !== String(id));
+      state.debts = state.debts.filter(d => String(d.loanId) !== String(id));
+      saveState();
+      renderAll();
+      showToast('پرونده وام و تعهدات مرتبط حذف شدند.');
+    }
+
+    function openLoanScheduleModal(id) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      const c = getLoanComputed(loan);
+      document.getElementById('loanScheduleModalTitle').textContent = `جدول اقساط: ${loan.title} (${loan.bank})`;
+      document.getElementById('loanScheduleSummary').innerHTML =
+        `تعداد کل اقساط: <strong>${c.totalMonths}</strong> | پرداخت‌شده: <strong>${c.paidCount}</strong> | باقی‌مانده: <strong>${c.remainingCount}</strong> | مانده بدهی: <strong>${fmt(c.remainingAmount)} تومان</strong>`;
+
+      const tbody = document.getElementById('loanScheduleTableBody');
+      const rows = [];
+      for (let i = 0; i < c.totalMonths; i++) {
+        const isPaid = i < c.paidCount;
+        const isCurrent = i === c.paidCount;
+        const due = loan.firstDueDate ? addDaysToJalali(loan.firstDueDate, i * 30) : 'نامشخص';
+        rows.push(`
+          <tr class="${isCurrent && !isPaid ? 'row-today' : ''}">
+            <td>قسط ${(i + 1).toLocaleString('fa-IR')}</td>
+            <td>${due}</td>
+            <td><strong>${fmt(c.installment)}</strong></td>
+            <td>
+              <span class="badge ${isPaid ? 'badge-paid' : (isCurrent ? 'badge-today' : 'badge-upcoming')}">
+                ${isPaid ? 'پرداخت‌شده' : (isCurrent ? 'قسط بعدی' : 'آینده')}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" data-loan-id="${escapeHTML(String(loan.id))}" data-inst="${i + 1}" onclick="toggleLoanInstallmentFromModal(this.dataset.loanId, Number(this.dataset.inst))">${isPaid ? 'لغو واریز' : 'ثبت واریز'}</button>
+            </td>
+          </tr>
+        `);
+      }
+      tbody.innerHTML = rows.join('');
+      document.getElementById('loanScheduleModal').classList.add('open');
+    }
+
+    function toggleLoanInstallmentFromModal(loanId, instNum) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(loanId));
+      if (!loan) return;
+      const totalMonths = Math.max(1, parseInt(loan.totalMonths, 10) || 1);
+      if (instNum <= (loan.paidCount || 0)) {
+        loan.paidCount = Math.max(0, instNum - 1);
+      } else {
+        loan.paidCount = Math.min(totalMonths, instNum);
+      }
+      syncAllLoansToDebts();
+      saveState();
+      renderAll();
+      openLoanScheduleModal(loan.id);
+      showToast('وضعیت قسط در مدیریت وام و تعهدات همگام شد.');
+    }
+
+    function closeLoanScheduleModal() {
+      const modal = document.getElementById('loanScheduleModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function renderLoanSimulator() {
+      const sel = document.getElementById('simLoanSelect');
+      const out = document.getElementById('loanSimulatorResult');
+      if (!sel || !out) return;
+      const activeLoans = (state.loans || []).filter(l => !getLoanComputed(l).isSettled);
+      if (!activeLoans.length) {
+        out.innerHTML = 'وام فعالی برای شبیه‌سازی وجود ندارد.';
+        return;
+      }
+      const loan = activeLoans.find(l => String(l.id) === String(sel.value)) || activeLoans[0];
+      const c = getLoanComputed(loan);
+      const extra = Math.max(0, Math.round(parseFormattedNumber(document.getElementById('simExtraAmount').value)));
+      const savedInstallments = c.installment > 0 ? Math.floor(extra / c.installment) : 0;
+      const newRemainingCount = Math.max(0, c.remainingCount - savedInstallments);
+      const newRemainingAmount = Math.max(0, c.remainingAmount - extra);
+      out.innerHTML = `با واریز مازاد <strong>${fmt(extra)} تومان</strong> روی «${escapeHTML(loan.title)}»، مانده بدهی از <strong>${fmt(c.remainingAmount)}</strong> به <strong>${fmt(newRemainingAmount)} تومان</strong> کاهش می‌یابد و معادل حدود <strong>${savedInstallments} قسط</strong> (باقیمانده تقریبی: ${newRemainingCount} ماه) جلو می‌افتید.`;
+    }
+
+
+    let activeCommitmentFilter = 'all';
+
+    function setCommitmentFilter(filterName) {
+      activeCommitmentFilter = filterName || 'all';
+      document.querySelectorAll('#commitmentFilterPills .filter-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === activeCommitmentFilter);
+      });
+      renderLoansSection();
+    }
+
+    function getCheckStatus(chk) {
+      if (chk.status === 'cleared') {
+        return { code: 'paid', label: 'پاس‌شده', badge: 'badge-paid', rowClass: '', diff: 9999 };
+      }
+      if (chk.status === 'bounced') {
+        return { code: 'overdue', label: 'برگشتی', badge: 'badge-overdue', rowClass: 'row-overdue', diff: -1 };
+      }
+      if (chk.status === 'cancelled') {
+        return { code: 'paid', label: 'عودت / ابطال‌شده', badge: 'badge-expense', rowClass: '', diff: 9999 };
+      }
+      return getReminderStatus({ dueDate: chk.dueDate, remindDays: chk.remindDays || 7, paid: false });
+    }
+
+    function addCheck(e) {
+      e.preventDefault();
+      const payee = document.getElementById('checkPayee').value.trim();
+      const checkNumber = toEnDigits(document.getElementById('checkNumber').value.trim()) || 'بدون شماره';
+      const bank = document.getElementById('checkBank').value.trim() || 'نامشخص';
+      const amount = Math.round(parseFormattedNumber(document.getElementById('checkAmount').value));
+      const issueDate = document.getElementById('checkIssueDate').value.trim() || getTodayJalali();
+      const dueDate = document.getElementById('checkDueDate').value.trim() || getTodayJalali();
+      const remindDays = Math.max(1, parseInt(toEnDigits(document.getElementById('checkRemindDays').value), 10) || 7);
+
+      if (!payee || amount <= 0) {
+        showToast('لطفاً نام ذی‌نفع و مبلغ معتبر چک را وارد کنید.');
+        return;
+      }
+
+      if (!Array.isArray(state.checks)) state.checks = [];
+      state.checks.push({
+        id: 'chk_' + uid(),
+        payee, checkNumber, bank, amount, issueDate, dueDate, remindDays,
+        status: 'pending'
+      });
+
+      document.getElementById('checkForm').reset();
+      document.getElementById('checkRemindDays').value = 7;
+      saveState();
+      renderAll();
+      showToast(`چک صادره در وجه «${payee}» ثبت شد.`);
+    }
+
+    function toggleCheckCleared(id) {
+      const chk = (state.checks || []).find(c => String(c.id) === String(id));
+      if (!chk) return;
+      const wasCleared = chk.status === 'cleared';
+      chk.status = wasCleared ? 'pending' : 'cleared';
+
+      if (!wasCleared && confirm(`پاس شدن چک «${chk.payee}» ثبت شد. آیا هزینه آن (${fmt(chk.amount)} تومان) در تراکنش‌های داشبورد نیز ثبت شود؟`)) {
+        state.transactions.push({
+          id: Date.now(),
+          date: getTodayJalali(),
+          desc: `پاس شدن چک ${chk.checkNumber} (${chk.payee})`,
+          category: 'چک صادره',
+          group: 'تعهدات مالی و بدهی‌ها',
+          type: 'تعهد',
+          amount: chk.amount,
+          needsConfirm: false
+        });
+      }
+
+      saveState();
+      renderAll();
+      showToast(chk.status === 'cleared' ? `چک «${chk.payee}» پاس شد.` : `چک «${chk.payee}» به وضعیت در جریان برگشت.`);
+    }
+
+    function deleteCheck(id) {
+      const chk = (state.checks || []).find(c => String(c.id) === String(id));
+      if (!chk) return;
+      if (!confirm(`آیا از حذف چک «${chk.payee}» مطمئن هستید؟`)) return;
+      state.checks = state.checks.filter(c => String(c.id) !== String(id));
+      saveState();
+      renderAll();
+      showToast('چک صادره حذف شد.');
+    }
+
+    function renderChecksSection() {
+      if (!Array.isArray(state.checks)) state.checks = [];
+      const container = document.getElementById('checksListContainer');
+      const headerEl = document.getElementById('checksSectionHeader');
+      if (!container) return;
+
+      const showChecks = activeCommitmentFilter === 'all' || activeCommitmentFilter === 'checks' || activeCommitmentFilter === 'due_soon';
+      if (headerEl) headerEl.style.display = showChecks ? '' : 'none';
+      container.style.display = showChecks ? '' : 'none';
+      if (!showChecks) return;
+
+      let list = state.checks.map(c => ({ ...c, st: getCheckStatus(c) }));
+      list.sort((a, b) => a.st.diff - b.st.diff);
+      if (activeCommitmentFilter === 'due_soon') {
+        list = list.filter(c => c.status !== 'cleared' && ['overdue', 'today', 'soon'].includes(c.st.code));
+      }
+
+      if (!list.length) {
+        container.innerHTML = '<div class="card" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); padding:22px;">چک صادره‌ای در این فیلتر ثبت نشده است.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        const isCleared = c.status === 'cleared';
+        const safeId = escapeHTML(String(c.id));
+        const cardCls = isCleared ? 'cleared' : (c.st.code === 'overdue' ? 'overdue' : '');
+        return `
+          <div class="check-card ${cardCls}">
+            <div class="loan-card-head">
+              <div>
+                <div class="loan-card-title">چک در وجه: ${escapeHTML(c.payee)}</div>
+                <div class="loan-card-sub">بانک ${escapeHTML(c.bank || 'نامشخص')} • شماره ${escapeHTML(c.checkNumber || '-')}</div>
+              </div>
+              <span class="badge ${c.st.badge}">${c.st.label}</span>
+            </div>
+            <div class="loan-meta-grid">
+              <div class="loan-meta-item"><span>مبلغ چک</span><strong>${fmt(c.amount)} تومان</strong></div>
+              <div class="loan-meta-item"><span>تاریخ سررسید</span><strong>${escapeHTML(c.dueDate)}</strong></div>
+              <div class="loan-meta-item"><span>تاریخ صدور</span><strong>${escapeHTML(c.issueDate || 'ثبت‌نشده')}</strong></div>
+              <div class="loan-meta-item"><span>یادآوری</span><strong>${c.remindDays || 7} روز قبل</strong></div>
+            </div>
+            <div class="loan-actions no-print">
+              <button type="button" class="btn btn-outline btn-sm" data-chk-id="${safeId}" onclick="openEditCheckModal(this.dataset.chkId)">ویرایش</button>
+              <button type="button" class="btn btn-success btn-sm" data-chk-id="${safeId}" onclick="toggleCheckCleared(this.dataset.chkId)">${isCleared ? 'برگشت به در جریان' : 'ثبت پاس شدن'}</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" data-chk-id="${safeId}" onclick="deleteCheck(this.dataset.chkId)">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+
+    function openEditLoanModal(id) {
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      document.getElementById('editLoanId').value = String(loan.id);
+      document.getElementById('editLoanTitle').value = loan.title || '';
+      document.getElementById('editLoanBank').value = loan.bank || '';
+      document.getElementById('editLoanInstallment').value = formatLiveThousands(loan.installmentAmount || 0);
+      document.getElementById('editLoanTotalMonths').value = loan.totalMonths || 12;
+      document.getElementById('editLoanPaidCount').value = loan.paidCount || 0;
+      document.getElementById('editLoanRate').value = loan.rate || 0;
+      document.getElementById('editLoanFirstDueDate').value = loan.firstDueDate || getTodayJalali();
+      attachNumberFormatters();
+      document.getElementById('editLoanModal').classList.add('open');
+    }
+
+    function closeEditLoanModal() {
+      const el = document.getElementById('editLoanModal');
+      if (el) el.classList.remove('open');
+    }
+
+    function saveEditedLoan(e) {
+      e.preventDefault();
+      const id = document.getElementById('editLoanId').value;
+      const loan = (state.loans || []).find(l => String(l.id) === String(id));
+      if (!loan) return;
+      loan.title = document.getElementById('editLoanTitle').value.trim() || loan.title;
+      loan.bank = document.getElementById('editLoanBank').value.trim() || 'نامشخص';
+      loan.installmentAmount = Math.max(0, Math.round(parseFormattedNumber(document.getElementById('editLoanInstallment').value)));
+      loan.totalMonths = Math.max(1, parseInt(toEnDigits(document.getElementById('editLoanTotalMonths').value), 10) || 1);
+      loan.paidCount = Math.min(loan.totalMonths, Math.max(0, parseInt(toEnDigits(document.getElementById('editLoanPaidCount').value), 10) || 0));
+      loan.rate = parseFloat(toEnDigits(document.getElementById('editLoanRate').value)) || 0;
+      loan.firstDueDate = document.getElementById('editLoanFirstDueDate').value.trim() || loan.firstDueDate;
+      closeEditLoanModal();
+      saveState();
+      renderAll();
+      showToast('پرونده وام با موفقیت ویرایش شد.');
+    }
+
+    function openEditCheckModal(id) {
+      const chk = (state.checks || []).find(c => String(c.id) === String(id));
+      if (!chk) return;
+      document.getElementById('editCheckId').value = String(chk.id);
+      document.getElementById('editCheckPayee').value = chk.payee || '';
+      document.getElementById('editCheckNumber').value = chk.checkNumber || '';
+      document.getElementById('editCheckBank').value = chk.bank || '';
+      document.getElementById('editCheckAmount').value = formatLiveThousands(chk.amount || 0);
+      document.getElementById('editCheckDueDate').value = chk.dueDate || getTodayJalali();
+      document.getElementById('editCheckStatus').value = chk.status || 'pending';
+      attachNumberFormatters();
+      document.getElementById('editCheckModal').classList.add('open');
+    }
+
+    function closeEditCheckModal() {
+      const el = document.getElementById('editCheckModal');
+      if (el) el.classList.remove('open');
+    }
+
+    function saveEditedCheck(e) {
+      e.preventDefault();
+      const id = document.getElementById('editCheckId').value;
+      const chk = (state.checks || []).find(c => String(c.id) === String(id));
+      if (!chk) return;
+      chk.payee = document.getElementById('editCheckPayee').value.trim() || chk.payee;
+      chk.checkNumber = toEnDigits(document.getElementById('editCheckNumber').value.trim()) || 'بدون شماره';
+      chk.bank = document.getElementById('editCheckBank').value.trim() || 'نامشخص';
+      chk.amount = Math.max(0, Math.round(parseFormattedNumber(document.getElementById('editCheckAmount').value)));
+      chk.dueDate = document.getElementById('editCheckDueDate').value.trim() || chk.dueDate;
+      chk.status = document.getElementById('editCheckStatus').value || 'pending';
+      closeEditCheckModal();
+      saveState();
+      renderAll();
+      showToast('چک صادره با موفقیت ویرایش شد.');
+    }
+
+    function renderLoansSection() {
+      if (!Array.isArray(state.loans)) state.loans = [];
+      const kpiEl = document.getElementById('loanKpiGrid');
+      const listEl = document.getElementById('loansListContainer');
+      const simSel = document.getElementById('simLoanSelect');
+      if (!kpiEl || !listEl) return;
+
+      if (!Array.isArray(state.checks)) state.checks = [];
+      let totalPrincipal = 0, totalPaid = 0, totalRemaining = 0, totalMonthlyActive = 0;
+      state.loans.forEach(l => {
+        const c = getLoanComputed(l);
+        totalPrincipal += Number(l.principal) || 0;
+        totalPaid += c.paidAmount;
+        totalRemaining += c.remainingAmount;
+        if (!c.isSettled) totalMonthlyActive += c.installment;
+      });
+      const pendingChecks = state.checks.filter(c => c.status !== 'cleared' && c.status !== 'cancelled');
+      const totalPendingChecks = pendingChecks.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+      const due30Checks = pendingChecks.filter(c => {
+        const st = getCheckStatus(c);
+        return st.diff <= 30;
+      }).reduce((s, c) => s + (Number(c.amount) || 0), 0);
+
+      kpiEl.innerHTML = `
+        <div class="kpi-card status-primary">
+          <div class="kpi-label">مانده کل اقساط وام‌ها</div>
+          <div class="kpi-value" style="color:var(--warning);">${fmt(totalRemaining)} <span style="font-size:12px;font-weight:500;">تومان</span></div>
+          <div class="kpi-sub">اصل وام‌ها: ${fmt(totalPrincipal)} | پرداخت‌شده: ${fmt(totalPaid)}</div>
+        </div>
+        <div class="kpi-card status-warn">
+          <div class="kpi-label">چک‌های صادره در جریان</div>
+          <div class="kpi-value">${fmt(totalPendingChecks)} <span style="font-size:12px;font-weight:500;">تومان</span></div>
+          <div class="kpi-sub">تعداد چک پاس‌نشده: ${pendingChecks.length} فقره</div>
+        </div>
+        <div class="kpi-card status-danger">
+          <div class="kpi-label">نقدینگی مورد نیاز ۳۰ روز آینده</div>
+          <div class="kpi-value">${fmt(totalMonthlyActive + due30Checks)} <span style="font-size:12px;font-weight:500;">تومان</span></div>
+          <div class="kpi-sub">اقساط ماهانه: ${fmt(totalMonthlyActive)} + چک‌ها: ${fmt(due30Checks)}</div>
+        </div>
+        <div class="kpi-card status-safe">
+          <div class="kpi-label">مجموع قسط ماهانه وام‌های فعال</div>
+          <div class="kpi-value amount-pos">${fmt(totalMonthlyActive)} <span style="font-size:12px;font-weight:500;">تومان</span></div>
+          <div class="kpi-sub">تعداد پرونده وام: ${state.loans.length}</div>
+        </div>
+      `;
+
+      const loanHeaderEl = document.getElementById('loansSectionHeader');
+      const showLoans = activeCommitmentFilter === 'all' || activeCommitmentFilter === 'loans' || activeCommitmentFilter === 'due_soon';
+      if (loanHeaderEl) loanHeaderEl.style.display = showLoans ? '' : 'none';
+      listEl.style.display = showLoans ? '' : 'none';
+
+      if (!state.loans.length) {
+        listEl.innerHTML = '<div class="card" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); padding:28px;">هنوز پرونده وامی ثبت نشده است؛ از فرم بالا اولین وام خود را اضافه کنید.</div>';
+      } else {
+        listEl.innerHTML = state.loans.map(l => {
+          const c = getLoanComputed(l);
+          const safeId = escapeHTML(String(l.id));
+          const statusBadge = c.isSettled
+            ? '<span class="badge badge-paid">تسویه‌شده</span>'
+            : (c.isNearEnd ? '<span class="badge badge-today">در آستانه تسویه</span>' : '<span class="badge badge-upcoming">در حال بازپرداخت</span>');
+          const fillColor = c.isSettled ? 'var(--success)' : (c.isNearEnd ? 'var(--warning)' : 'var(--primary-accent)');
+          return `
+            <div class="loan-card ${c.isSettled ? 'settled' : (c.isNearEnd ? 'near-end' : '')}">
+              <div class="loan-card-head">
+                <div>
+                  <div class="loan-card-title">${escapeHTML(l.title)}</div>
+                  <div class="loan-card-sub">${escapeHTML(l.bank || 'نامشخص')} • ${escapeHTML(l.type || 'وام')} • نرخ ${l.rate || 0}٪</div>
+                </div>
+                ${statusBadge}
+              </div>
+              <div>
+                <div class="rule-header" style="margin-bottom:6px; font-size:12.5px;">
+                  <span>پیشرفت: <strong>${c.paidCount} از ${c.totalMonths} قسط</strong></span>
+                  <strong style="color:${fillColor};">${fmtPct(c.progressPct)}</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${Math.min(100, c.progressPct)}%; background:${fillColor};"></div>
+                </div>
+              </div>
+              <div class="loan-meta-grid">
+                <div class="loan-meta-item"><span>مبلغ اصل وام</span><strong>${fmt(l.principal)} تومان</strong></div>
+                <div class="loan-meta-item"><span>مبلغ هر قسط</span><strong>${fmt(c.installment)} تومان</strong></div>
+                <div class="loan-meta-item"><span>پرداخت‌شده</span><strong style="color:var(--success);">${fmt(c.paidAmount)} تومان</strong></div>
+                <div class="loan-meta-item"><span>مانده کل</span><strong style="color:var(--warning);">${fmt(c.remainingAmount)} تومان</strong></div>
+                <div class="loan-meta-item"><span>تاریخ دریافت</span><strong>${escapeHTML(l.receiveDate || 'ثبت‌نشده')}</strong></div>
+                <div class="loan-meta-item"><span>سررسید بعدی / تسویه</span><strong>${c.isSettled ? 'تسویه‌شده' : c.nextDueDate}</strong></div>
+              </div>
+              <div class="loan-actions no-print">
+                <button type="button" class="btn btn-success btn-sm" data-loan-id="${safeId}" onclick="payNextLoanInstallment(this.dataset.loanId)" ${c.isSettled ? 'disabled' : ''}>ثبت واریز قسط</button>
+                <button type="button" class="btn btn-outline btn-sm" data-loan-id="${safeId}" onclick="openEditLoanModal(this.dataset.loanId)">ویرایش</button>
+                <button type="button" class="btn btn-outline btn-sm" data-loan-id="${safeId}" onclick="openLoanScheduleModal(this.dataset.loanId)">جدول اقساط</button>
+                ${c.paidCount > 0 ? `<button type="button" class="btn btn-outline btn-sm" data-loan-id="${safeId}" onclick="undoLoanInstallment(this.dataset.loanId)">لغو آخرین قسط</button>` : ''}
+                <button type="button" class="btn btn-danger-soft btn-sm" data-loan-id="${safeId}" onclick="deleteLoan(this.dataset.loanId)">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (simSel) {
+        const prevVal = simSel.value;
+        const activeLoans = state.loans.filter(l => !getLoanComputed(l).isSettled);
+        simSel.innerHTML = activeLoans.length
+          ? activeLoans.map(l => `<option value="${escapeHTML(String(l.id))}">${escapeHTML(l.title)} (مانده: ${fmt(getLoanComputed(l).remainingAmount)} تومان)</option>`).join('')
+          : '<option value="">وام فعالی وجود ندارد</option>';
+        if (activeLoans.some(l => String(l.id) === String(prevVal))) {
+          simSel.value = prevVal;
+        }
+        renderLoanSimulator();
+      }
+      renderChecksSection();
+    }
+
     // ==================== CORE METRICS CALCULATION ====================
-    function computeMetrics() {
+    function getJalaliYearMonth(dateStr) {
+      const p = parseJalaliParts(dateStr);
+      return p ? `${p.y}/${String(p.m).padStart(2, '0')}` : null;
+    }
+
+    function getDashboardMonthScope() {
+      return document.getElementById('dashboardMonthScope')?.value || 'current_month';
+    }
+
+    function getScopedTransactions() {
+      if (getDashboardMonthScope() === 'all') return state.transactions;
+      const baseToday = document.getElementById('todayDateInput')?.value || getTodayJalali();
+      const currentYM = getJalaliYearMonth(baseToday);
+      if (!currentYM) return state.transactions;
+      return state.transactions.filter(t => getJalaliYearMonth(t.date) === currentYM);
+    }
+
+    function computeMetrics(txList = null) {
+      const sourceTx = Array.isArray(txList) ? txList : getScopedTransactions();
       let income = 0, needs = 0, wants = 0, savings = 0, txDebts = 0;
 
-      state.transactions.forEach(t => {
+      sourceTx.forEach(t => {
         if (t.group === 'منابع ورودی') income += t.amount;
         else if (t.group === 'نیازهای ضروری') needs += t.amount;
         else if (t.group === 'خواسته‌ها و سبک زندگی') wants += t.amount;
@@ -2781,8 +4047,16 @@
         else if (t.group === 'تعهدات مالی و بدهی‌ها') txDebts += t.amount;
       });
 
-      const monthlyDebtsFromTable = state.debts.reduce((s, d) => s + (d.monthly || 0), 0);
-      const totalDebts = Math.max(txDebts, monthlyDebtsFromTable);
+      const baseToday = document.getElementById('todayDateInput')?.value || getTodayJalali();
+      const currentYM = getJalaliYearMonth(baseToday);
+      const scopedDebts = getDashboardMonthScope() === 'all' || !currentYM
+        ? state.debts
+        : state.debts.filter(d => getJalaliYearMonth(d.dueDate) === currentYM);
+      const monthlyDebtsFromTable = scopedDebts.filter(d => !d.paid).reduce((s, d) => s + (d.monthly || 0), 0);
+      const activeLoansMonthly = (state.loans || [])
+        .filter(l => !getLoanComputed(l).isSettled)
+        .reduce((s, l) => s + (Number(l.installmentAmount) || 0), 0);
+      const totalDebts = Math.max(txDebts, monthlyDebtsFromTable, activeLoansMonthly);
 
       const dailyExpenses = needs + wants;
       const netBalance = income - dailyExpenses - totalDebts;
@@ -2802,73 +4076,13 @@
 
     // ==================== RENDER FUNCTIONS ====================
     function renderReminderBannerAndTable() {
-      const enriched = state.debts.map(d => ({ ...d, status: getReminderStatus(d) }));
-      enriched.sort((a, b) => a.status.diff - b.status.diff);
-
-      const alerts = enriched.filter(d => !d.paid && ['overdue', 'today', 'soon'].includes(d.status.code));
-      const overdueCount = alerts.filter(a => a.status.code === 'overdue').length;
-
+      const alerts = getActiveInstallmentAlerts();
       const badge = document.getElementById('reminderTabCount');
-      badge.textContent = alerts.length;
-      badge.classList.toggle('show', alerts.length > 0);
-
-      syncNotificationCenter(alerts);
-
-      const unpaidList = enriched.filter(d => !d.paid);
-      const totalUnpaidAmount = unpaidList.reduce((s, d) => s + d.monthly, 0);
-      const totalAlertAmount = alerts.reduce((s, d) => s + d.monthly, 0);
-      const paidCount = enriched.filter(d => d.paid).length;
-
-      document.getElementById('reminderKpiGrid').innerHTML = `
-        <div class="kpi-card ${alerts.length > 0 ? (overdueCount > 0 ? 'status-danger' : 'status-warn') : 'status-safe'}">
-          <div class="kpi-label">اقساط در آستانه سررسید / معوق</div>
-          <div class="kpi-value">${alerts.length} مورد</div>
-          <div class="kpi-sub">نقدینگی فوری مورد نیاز: ${fmt(totalAlertAmount)} تومان</div>
-        </div>
-        <div class="kpi-card status-primary">
-          <div class="kpi-label">کل تعهدات پرداخت‌نشده ماه</div>
-          <div class="kpi-value" style="color:var(--warning);">${fmt(totalUnpaidAmount)} <span style="font-size:12px;font-weight:500;">تومان</span></div>
-          <div class="kpi-sub">تعداد باقی‌مانده: ${unpaidList.length} مورد</div>
-        </div>
-        <div class="kpi-card status-safe">
-          <div class="kpi-label">تعهدات پرداخت‌شده</div>
-          <div class="kpi-value" style="color:var(--success);">${paidCount} مورد</div>
-          <div class="kpi-sub">از مجموع ${enriched.length} تعهد ثبت‌شده</div>
-        </div>
-      `;
-
-      const filterVal = document.getElementById('debtFilter').value;
-      let rows = enriched;
-      if (filterVal === 'due_soon') rows = enriched.filter(d => !d.paid && ['overdue', 'today', 'soon'].includes(d.status.code));
-      else if (filterVal === 'unpaid') rows = enriched.filter(d => !d.paid);
-      else if (filterVal === 'paid') rows = enriched.filter(d => d.paid);
-
-      const debtBody = document.getElementById('debtTableBody');
-      if (!rows.length) {
-        debtBody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:24px;">تعهد یا قسطی در این فیلتر ثبت نشده است.</td></tr>';
-      } else {
-        debtBody.innerHTML = rows.map((d, idx) => `
-          <tr class="${d.status.rowClass}">
-            <td>${idx + 1}</td>
-            <td><strong>${d.title}</strong></td>
-            <td>${d.type}</td>
-            <td><strong>${d.dueDate}</strong></td>
-            <td><span class="badge ${d.status.badge}">${d.status.label}</span></td>
-            <td><strong>${fmt(d.monthly)}</strong></td>
-            <td>${fmt(d.totalRemaining)}</td>
-            <td>${d.rate ? d.rate + '٪' : 'نامشخص'}</td>
-            <td>
-              <span class="badge ${d.paid ? 'badge-paid' : 'badge-unpaid'}" style="cursor:pointer;" onclick="toggleDebtPaid(${d.id})">
-                ${d.paid ? 'پرداخت‌شده' : 'پرداخت‌نشده'}
-              </span>
-            </td>
-            <td class="no-print">
-              <button class="btn btn-outline btn-sm" onclick="toggleDebtPaid(${d.id})">${d.paid ? 'لغو پرداخت' : 'ثبت واریز'}</button>
-              <button class="btn btn-danger-soft btn-sm" onclick="deleteDebt(${d.id})">حذف</button>
-            </td>
-          </tr>
-        `).join('');
+      if (badge) {
+        badge.textContent = alerts.length;
+        badge.classList.toggle('show', alerts.length > 0);
       }
+      syncNotificationCenter(alerts);
     }
 
     function renderDashboard(m) {
@@ -2944,10 +4158,25 @@
       document.getElementById('dashboardInsights').innerHTML = insights.slice(0, 3)
         .map(i => `<li class="${i.cls}">${i.text}</li>`).join('');
 
+      const scopedTx = getScopedTransactions();
       const filterGroup = document.getElementById('filterGroup').value;
-      const filteredTx = filterGroup === 'all'
-        ? state.transactions
-        : state.transactions.filter(t => t.group === filterGroup);
+      const filterType = document.getElementById('filterType')?.value || 'all';
+      const searchQ = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase();
+      const filteredTx = scopedTx.filter(t => {
+        if (filterGroup !== 'all' && t.group !== filterGroup) return false;
+        if (filterType !== 'all' && t.type !== filterType) return false;
+        if (searchQ && !String(t.desc || '').toLowerCase().includes(searchQ) && !String(t.category || '').toLowerCase().includes(searchQ)) return false;
+        return true;
+      });
+
+      const baseToday = document.getElementById('todayDateInput')?.value || getTodayJalali();
+      const currentYM = getJalaliYearMonth(baseToday);
+      const scopeLabelEl = document.getElementById('txScopeLabel');
+      if (scopeLabelEl) {
+        scopeLabelEl.textContent = getDashboardMonthScope() === 'all'
+          ? '(کل تاریخچه)'
+          : (currentYM ? `(ماه ${currentYM})` : '');
+      }
 
       const txBody = document.getElementById('txTableBody');
       if (!filteredTx.length) {
@@ -2959,12 +4188,15 @@
             <tr>
               <td>${idx + 1}</td>
               <td>${t.date}</td>
-              <td>${t.desc}${t.needsConfirm ? '<span class="badge badge-confirm">نیاز به تایید</span>' : ''}</td>
+              <td>${escapeHTML(t.desc)}${t.needsConfirm ? '<span class="badge badge-confirm">نیاز به تایید</span>' : ''}</td>
               <td>${t.category}</td>
               <td>${t.group}</td>
               <td><span class="badge ${badgeCls}">${t.type}</span></td>
               <td class="${t.type === 'درآمد' ? 'amount-pos' : 'amount-neg'}">${fmt(t.amount)}</td>
-              <td class="no-print"><button class="btn btn-danger-soft btn-sm" onclick="deleteTransaction(${t.id})">حذف</button></td>
+              <td class="no-print" style="display:flex; gap:6px; align-items:center;">
+                <button class="btn btn-outline btn-sm" data-tx-id="${escapeHTML(String(t.id))}" onclick="openEditTxModal(this.dataset.txId)">ویرایش</button>
+                <button class="btn btn-danger-soft btn-sm" onclick="deleteTransaction(${t.id})">حذف</button>
+              </td>
             </tr>
           `;
         }).join('');
@@ -2978,9 +4210,17 @@
       const toGroup = document.getElementById('reportToGroup');
       const today = document.getElementById('todayDateInput')?.value || getTodayJalali();
 
+      const monthGroup = document.getElementById('reportMonthGroup');
       singleGroup.style.display = mode === 'single' ? '' : 'none';
       fromGroup.style.display = mode === 'range' ? '' : 'none';
       toGroup.style.display = mode === 'range' ? '' : 'none';
+      if (monthGroup) monthGroup.style.display = mode === 'month' ? '' : 'none';
+      if (mode === 'month') {
+        const mInput = document.getElementById('reportMonthInput');
+        if (mInput && !mInput.value.trim()) {
+          mInput.value = getJalaliYearMonth(today) || '';
+        }
+      }
 
       if (mode === 'single' && !document.getElementById('reportSingleDate').value) {
         document.getElementById('reportSingleDate').value = today;
@@ -3008,8 +4248,13 @@
       onReportDateModeChange();
     }
 
-    function matchesReportDate(dateStr, mode, singleNum, fromNum, toNum) {
+    function matchesReportDate(dateStr, mode, singleNum, fromNum, toNum, monthVal = '') {
       if (mode === 'all') return true;
+      if (mode === 'month') {
+        const targetYM = toEnDigits(String(monthVal || '')).trim().replace(/-/g, '/');
+        if (!targetYM) return true;
+        return getJalaliYearMonth(dateStr) === targetYM;
+      }
       const num = jalaliToDayNumber(dateStr);
       if (num === null) return false;
       if (mode === 'single') {
@@ -3029,6 +4274,7 @@
       const fromVal = document.getElementById('reportFromDate')?.value?.trim() || '';
       const toVal = document.getElementById('reportToDate')?.value?.trim() || '';
 
+      const monthVal = document.getElementById('reportMonthInput')?.value?.trim() || '';
       const singleNum = jalaliToDayNumber(singleVal);
       const fromNum = jalaliToDayNumber(fromVal);
       const toNum = jalaliToDayNumber(toVal);
@@ -3039,13 +4285,27 @@
           badgeEl.textContent = `گزارش تاریخ ${singleVal}`;
         } else if (mode === 'range' && (fromVal || toVal)) {
           badgeEl.textContent = `بازه ${fromVal || 'ابتدا'} تا ${toVal || 'امروز'}`;
+        } else if (mode === 'month' && monthVal) {
+          badgeEl.textContent = `گزارش ماه ${toEnDigits(monthVal)}`;
         } else {
           badgeEl.textContent = 'نمایش تمام تاریخ‌ها';
         }
       }
 
-      const filteredTx = state.transactions.filter(t => matchesReportDate(t.date, mode, singleNum, fromNum, toNum));
-      const filteredDebts = state.debts.filter(d => matchesReportDate(d.dueDate, mode, singleNum, fromNum, toNum));
+      const filteredTx = state.transactions.filter(t => matchesReportDate(t.date, mode, singleNum, fromNum, toNum, monthVal));
+      const checkEntriesForReport = (state.checks || [])
+        .filter(c => c.status !== 'cleared' && c.status !== 'cancelled')
+        .map(c => ({
+          id: c.id,
+          title: `چک در وجه ${c.payee} (${c.checkNumber || '-'})`,
+          type: 'چک صادره',
+          dueDate: c.dueDate,
+          monthly: c.amount,
+          paid: false,
+          remindDays: c.remindDays || 7
+        }));
+      const combinedDebtsForReport = [...state.debts, ...checkEntriesForReport];
+      const filteredDebts = combinedDebtsForReport.filter(d => matchesReportDate(d.dueDate, mode, singleNum, fromNum, toNum, monthVal));
 
       let m;
       if (mode === 'all') {
@@ -3129,6 +4389,7 @@
       const unpaid = filteredDebts
         .filter(d => !d.paid)
         .map(d => ({ ...d, status: getReminderStatus(d) }))
+        .filter(d => d.status.diff <= 30)
         .sort((a, b) => a.status.diff - b.status.diff);
 
       const totalNeeded = unpaid.reduce((s, d) => s + d.monthly, 0);
@@ -3141,7 +4402,7 @@
         upBody.innerHTML = unpaid.map((d, i) => `
           <tr class="${d.status.rowClass}">
             <td>${i + 1}</td>
-            <td><strong>${d.title}</strong></td>
+            <td><strong>${escapeHTML(d.title)}</strong></td>
             <td>${d.type}</td>
             <td>${d.dueDate}</td>
             <td><span class="badge ${d.status.badge}">${d.status.label}</span></td>
@@ -3372,10 +4633,49 @@
       }
     }
 
+    function getUnifiedCommitmentsForStrategy() {
+      const loanItems = (state.loans || []).map(l => {
+        const c = getLoanComputed(l);
+        return {
+          id: l.id,
+          title: `${l.title} (${l.bank || 'وام'})`,
+          totalRemaining: c.remainingAmount,
+          monthly: c.installment,
+          rate: Number(l.rate) || 0,
+          isSettled: c.isSettled
+        };
+      }).filter(item => !item.isSettled && item.totalRemaining > 0);
+
+      const checkItems = (state.checks || [])
+        .filter(c => c.status !== 'cleared' && c.status !== 'cancelled')
+        .map(c => ({
+          id: c.id,
+          title: `چک در وجه ${c.payee} (${c.checkNumber || '-'})`,
+          totalRemaining: Number(c.amount) || 0,
+          monthly: Number(c.amount) || 0,
+          rate: 0,
+          isSettled: false
+        }))
+        .filter(item => item.totalRemaining > 0);
+
+      const manualDebts = getUnifiedDebtsList()
+        .filter(d => !d.loanId && !d.paid && (d.totalRemaining || d.monthly) > 0)
+        .map(d => ({
+          id: d.id,
+          title: d.title,
+          totalRemaining: Number(d.totalRemaining || d.monthly) || 0,
+          monthly: Number(d.monthly) || 0,
+          rate: Number(d.rate) || 0,
+          isSettled: false
+        }));
+
+      return [...loanItems, ...checkItems, ...manualDebts];
+    }
+
     function renderDebtStrategy(m) {
-      const activeDebts = state.debts.filter(d => (d.totalRemaining || d.monthly) > 0);
-      const snowball = [...activeDebts].sort((a, b) => (a.totalRemaining || a.monthly) - (b.totalRemaining || b.monthly));
-      const avalanche = [...activeDebts].sort((a, b) => (b.rate || 0) - (a.rate || 0) || (a.totalRemaining || a.monthly) - (b.totalRemaining || b.monthly));
+      const activeDebts = getUnifiedCommitmentsForStrategy();
+      const snowball = [...activeDebts].sort((a, b) => a.totalRemaining - b.totalRemaining);
+      const avalanche = [...activeDebts].sort((a, b) => b.rate - a.rate || a.totalRemaining - b.totalRemaining);
 
       document.getElementById('debtDtiIndicator').innerHTML =
         `<span class="badge ${m.dti > 35 ? 'badge-unpaid' : 'badge-paid'}">نسبت اقساط به درآمد فعلی: ${fmtPct(m.dti)}</span>`;
@@ -3406,23 +4706,23 @@
       }
 
       document.getElementById('snowballBody').innerHTML = snowball.length
-        ? snowball.map((d, i) => `<tr><td>${i + 1}</td><td><strong>${d.title}</strong></td><td>${fmt(d.totalRemaining)}</td><td>${fmt(d.monthly)}</td><td>${d.rate ? d.rate + '٪' : 'نامشخص'}</td></tr>`).join('')
+        ? snowball.map((d, i) => `<tr><td>${i + 1}</td><td><strong>${escapeHTML(d.title)}</strong></td><td>${fmt(d.totalRemaining)}</td><td>${fmt(d.monthly)}</td><td>${d.rate ? d.rate + '٪' : 'نامشخص'}</td></tr>`).join('')
         : '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">موردی ثبت نشده است.</td></tr>';
 
       document.getElementById('avalancheBody').innerHTML = avalanche.length
-        ? avalanche.map((d, i) => `<tr><td>${i + 1}</td><td><strong>${d.title}</strong></td><td><strong>${d.rate ? d.rate + '٪' : '۰٪'}</strong></td><td>${fmt(d.totalRemaining)}</td><td>${fmt(d.monthly)}</td></tr>`).join('')
+        ? avalanche.map((d, i) => `<tr><td>${i + 1}</td><td><strong>${escapeHTML(d.title)}</strong></td><td><strong>${d.rate ? d.rate + '٪' : '۰٪'}</strong></td><td>${fmt(d.totalRemaining)}</td><td>${fmt(d.monthly)}</td></tr>`).join('')
         : '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">موردی ثبت نشده است.</td></tr>';
     }
 
     function renderGoalPlanner() {
       const m = computeMetrics();
       const goalName = document.getElementById('goalName').value.trim() || 'هدف مالی';
-      const goalAmount = parseFloat(document.getElementById('goalAmount').value) || 0;
-      const manualSurplusVal = document.getElementById('goalManualSurplus').value;
-      const baseSurplus = manualSurplusVal !== '' ? parseFloat(manualSurplusVal) : Math.max(0, m.netBalance);
+      const goalAmount = parseFormattedNumber(document.getElementById('goalAmount').value);
+      const manualSurplusVal = document.getElementById('goalManualSurplus').value.trim();
+      const baseSurplus = manualSurplusVal !== '' && manualSurplusVal !== '-' ? parseFormattedNumber(manualSurplusVal) : Math.max(0, m.netBalance);
 
       const wantsCats = {};
-      state.transactions.filter(t => t.group === 'خواسته‌ها و سبک زندگی').forEach(t => {
+      getScopedTransactions().filter(t => t.group === 'خواسته‌ها و سبک زندگی').forEach(t => {
         wantsCats[t.category] = (wantsCats[t.category] || 0) + t.amount;
       });
       const topWant = Object.entries(wantsCats).sort((a, b) => b[1] - a[1])[0];
@@ -3492,15 +4792,285 @@
       }
     }
 
-    function exportBackupFile() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'text/plain;charset=utf-8;' });
+    function xmlEsc(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function colLetter(idx) {
+      let n = idx + 1;
+      let s = '';
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function buildXlsxSheetXml(headers, rows) {
+      const allRows = [headers, ...rows];
+      const sheetRowsXml = allRows.map((r, rIdx) => {
+        const rowNum = rIdx + 1;
+        const isHeader = rIdx === 0;
+        const cellsXml = r.map((val, cIdx) => {
+          const ref = `${colLetter(cIdx)}${rowNum}`;
+          if (!isHeader && typeof val === 'number' && isFinite(val)) {
+            return `<c r="${ref}" s="2"><v>${val}</v></c>`;
+          }
+          const styleIdx = isHeader ? 1 : 0;
+          return `<c r="${ref}" s="${styleIdx}" t="inlineStr"><is><t>${xmlEsc(val ?? '')}</t></is></c>`;
+        }).join('');
+        return `<row r="${rowNum}">${cellsXml}</row>`;
+      }).join('');
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews>
+    <sheetView rightToLeft="1" showGridLines="1" tabSelected="0" workbookViewId="0"/>
+  </sheetViews>
+  <sheetData>${sheetRowsXml}</sheetData>
+</worksheet>`;
+    }
+
+    function buildStoreZipBytes(entries) {
+      const encoder = new TextEncoder();
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c >>> 0;
+      }
+      const crc32 = (bytes) => {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      };
+
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const [name, content] of entries) {
+        const nameBytes = encoder.encode(name);
+        const dataBytes = typeof content === 'string' ? encoder.encode(content) : content;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHdr = new Uint8Array(30);
+        const lv = new DataView(localHdr.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localChunks.push(localHdr, nameBytes, dataBytes);
+
+        const centralHdr = new Uint8Array(46);
+        const cv = new DataView(centralHdr.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        centralChunks.push(centralHdr, nameBytes);
+
+        offset += 30 + nameBytes.length + size;
+      }
+
+      const centralSize = centralChunks.reduce((s, b) => s + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localChunks, ...centralChunks, eocd], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+    }
+
+    function exportExcelFile() {
+      const m = computeMetrics();
+      const scopeLabel = getDashboardMonthScope() === 'all' ? 'کل تاریخچه' : 'ماه جاری مبنا';
+      const todayLabel = document.getElementById('todayDateInput')?.value || getTodayJalali();
+
+      const sheetsMeta = [
+        {
+          name: 'خلاصه مالی',
+          headers: ['شاخص', 'مقدار'],
+          rows: [
+            ['مبنای گزارش', scopeLabel],
+            ['تاریخ مبنا', todayLabel],
+            ['جمع درآمدها (تومان)', Math.round(m.income)],
+            ['هزینه‌های روزمره (تومان)', Math.round(m.dailyExpenses)],
+            ['جمع اقساط و چک‌ها (تومان)', Math.round(m.totalDebts)],
+            ['نسبت اقساط به درآمد (٪)', Number(m.dti.toFixed(1))],
+            ['تراز خالص (تومان)', Math.round(m.netBalance)],
+            ['پس‌انداز و مازاد مؤثر (تومان)', Math.round(m.effectiveSavings)]
+          ]
+        },
+        {
+          name: 'تراکنش‌ها',
+          headers: ['ردیف', 'تاریخ', 'شرح', 'دسته‌بندی', 'گروه بودجه', 'نوع', 'مبلغ (تومان)'],
+          rows: state.transactions.map((t, i) => [
+            i + 1, t.date || '', t.desc || '', t.category || '',
+            t.group || '', t.type || '', Math.round(t.amount || 0)
+          ])
+        },
+        {
+          name: 'وام‌ها',
+          headers: [
+            'ردیف', 'عنوان', 'بانک', 'نوع', 'مبلغ اصل وام (تومان)', 'تاریخ دریافت',
+            'کل اقساط', 'پرداخت‌شده (قسط)', 'باقی‌مانده (قسط)', 'مبلغ قسط (تومان)',
+            'پرداخت‌شده (تومان)', 'مانده کل (تومان)', 'نرخ سود (٪)', 'سررسید بعدی'
+          ],
+          rows: (state.loans || []).map((l, i) => {
+            const c = getLoanComputed(l);
+            return [
+              i + 1, l.title || '', l.bank || '', l.type || '',
+              Math.round(l.principal || 0), l.receiveDate || '',
+              c.totalMonths, c.paidCount, c.remainingCount,
+              c.installment, c.paidAmount, c.remainingAmount,
+              l.rate || 0, c.nextDueDate
+            ];
+          })
+        },
+        {
+          name: 'چک‌ها',
+          headers: ['ردیف', 'در وجه', 'شماره چک', 'بانک', 'مبلغ (تومان)', 'تاریخ صدور', 'تاریخ سررسید', 'وضعیت'],
+          rows: (state.checks || []).map((c, i) => [
+            i + 1, c.payee || '', c.checkNumber || '', c.bank || '',
+            Math.round(c.amount || 0), c.issueDate || '', c.dueDate || '',
+            getCheckStatus(c).label
+          ])
+        }
+      ];
+
+      const contentTypesOverrides = sheetsMeta
+        .map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`)
+        .join('');
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${contentTypesOverrides}
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const sheetsXml = sheetsMeta
+        .map((s, i) => `<sheet name="${xmlEsc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`)
+        .join('');
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <workbookPr/>
+  <bookViews><workbookView xWindow="0" yWindow="0" activeTab="0"/></bookViews>
+  <sheets>${sheetsXml}</sheets>
+</workbook>`;
+
+      const workbookRelsEntries = sheetsMeta
+        .map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`)
+        .join('');
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${workbookRelsEntries}
+  <Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Tahoma"/></font>
+    <font><sz val="11"/><b/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E3A5F"/></patternFill></fill>
+  </fills>
+  <borders count="1"><border><left/><right/><top/><bottom/></border></borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="3" fontId="0" fillId="0" borderId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const zipEntries = [
+        ['[Content_Types].xml', contentTypesXml],
+        ['_rels/.rels', rootRelsXml],
+        ['xl/workbook.xml', workbookXml],
+        ['xl/_rels/workbook.xml.rels', workbookRelsXml],
+        ['xl/styles.xml', stylesXml],
+        ...sheetsMeta.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, buildXlsxSheetXml(s.headers, s.rows)])
+      ];
+
+      const blob = buildStoreZipBytes(zipEntries);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeDate = toEnDigits(todayLabel).replace(/\//g, '-');
+      a.href = url;
+      a.download = `personal-finance-${safeDate}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('خروجی اکسل (.xlsx) با موفقیت دانلود شد.');
+    }
+
+    function openBackupModal() {
+      const modal = document.getElementById('backupModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function exportBackupByFormat(fmtType) {
+      closeBackupModal();
+      if (fmtType === 'excel') {
+        exportExcelFile();
+        return;
+      }
+      const todayLabel = document.getElementById('todayDateInput')?.value || getTodayJalali();
+      const safeDate = toEnDigits(todayLabel).replace(/\//g, '-');
+      const ext = fmtType === 'json' ? 'json' : 'bak';
+      const mime = fmtType === 'json' ? 'application/json;charset=utf-8;' : 'text/plain;charset=utf-8;';
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'personal-finance-backup.bak';
+      a.download = `personal-finance-backup-${safeDate}.${ext}`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('فایل پشتیبان با موفقیت ذخیره شد.');
+      showToast(ext === 'json' ? 'پشتیبان ساختاری ذخیره شد.' : 'فایل پشتیبان با موفقیت ذخیره شد.');
+    }
+
+    function exportBackupFile() {
+      openBackupModal();
     }
 
     function importBackupFile(event) {
@@ -3511,7 +5081,13 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed.transactions) && Array.isArray(parsed.debts)) {
-            state = parsed;
+            state = {
+              transactions: parsed.transactions,
+              debts: parsed.debts,
+              loans: Array.isArray(parsed.loans) ? parsed.loans : [],
+              checks: Array.isArray(parsed.checks) ? parsed.checks : [],
+              updatedAt: parsed.updatedAt || Date.now()
+            };
             saveState();
             renderAll();
             showToast('اطلاعات از فایل پشتیبان بازیابی شد.');
@@ -3526,8 +5102,10 @@
     }
 
     function renderAll() {
+      syncAllLoansToDebts();
       const m = computeMetrics();
       renderReminderBannerAndTable();
+      renderLoansSection();
       renderDashboard(m);
       renderReport(m);
       renderDebtStrategy(m);
@@ -3540,10 +5118,22 @@
     let shownNotifyIds = new Set();
 
     function getActiveInstallmentAlerts() {
-      return state.debts
+      const debtAlerts = getUnifiedDebtsList()
         .map(d => ({ ...d, status: getReminderStatus(d) }))
-        .filter(d => !d.paid && ['overdue', 'today', 'soon'].includes(d.status.code))
-        .sort((a, b) => a.status.diff - b.status.diff);
+        .filter(d => !d.paid && ['overdue', 'today', 'soon'].includes(d.status.code));
+      const checkAlerts = (state.checks || [])
+        .filter(c => c.status !== 'cleared' && c.status !== 'cancelled')
+        .map(c => ({
+          id: c.id,
+          isCheck: true,
+          title: `چک در وجه ${c.payee} (${c.checkNumber || '-'})`,
+          type: 'چک صادره',
+          dueDate: c.dueDate,
+          monthly: c.amount,
+          status: getCheckStatus(c)
+        }))
+        .filter(c => ['overdue', 'today', 'soon'].includes(c.status.code));
+      return [...debtAlerts, ...checkAlerts].sort((a, b) => a.status.diff - b.status.diff);
     }
 
     function syncNotificationCenter(alerts) {
@@ -3551,6 +5141,7 @@
       const dot = document.getElementById('bellDotCount');
       const listEl = document.getElementById('notifyPopoverList');
       const browserBtn = document.getElementById('browserNotifyBtn');
+      if (!bellBtn || !dot || !listEl) return;
 
       dot.textContent = alerts.length;
       dot.classList.toggle('show', alerts.length > 0);
@@ -3563,24 +5154,27 @@
       if (!alerts.length) {
         listEl.innerHTML = '<div style="text-align:center; color:var(--success); padding:20px 10px; font-size:13px;">قسط یا چک سررسید نزدیکی وجود ندارد.</div>';
       } else {
-        listEl.innerHTML = alerts.map(a => `
-          <div class="notify-popover-item ${a.status.code}">
-            <div class="notify-popover-item-top">
-              <strong>${a.title}</strong>
-              <span class="badge ${a.status.badge}">${a.status.label}</span>
+        listEl.innerHTML = alerts.map(a => {
+          const safeId = escapeHTML(String(a.id));
+          const actionLabel = a.isCheck ? 'ثبت پاس شدن' : 'ثبت واریز';
+          return `
+            <div class="notify-popover-item ${a.status.code}">
+              <div class="notify-popover-item-top">
+                <strong>${escapeHTML(a.title)}</strong>
+                <span class="badge ${a.status.badge}">${a.status.label}</span>
+              </div>
+              <div class="notify-popover-item-meta">
+                <span>سررسید: <strong>${a.dueDate}</strong></span>
+                <span>مبلغ: <strong>${fmt(a.monthly)} تومان</strong></span>
+              </div>
+              <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-success btn-sm" data-notify-id="${safeId}" data-is-check="${a.isCheck ? '1' : '0'}" onclick="markPaidFromNotify(this.dataset.notifyId, this.dataset.isCheck === '1')">${actionLabel}</button>
+              </div>
             </div>
-            <div class="notify-popover-item-meta">
-              <span>سررسید: <strong>${a.dueDate}</strong></span>
-              <span>مبلغ: <strong>${fmt(a.monthly)} تومان</strong></span>
-            </div>
-            <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-              <button type="button" class="btn btn-success btn-sm" onclick="markPaidFromNotify(${a.id})">ثبت واریز</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
-      // Remove floating cards for items that are no longer alerts (e.g. marked paid or deleted)
       const activeIds = new Set(alerts.map(a => String(a.id)));
       document.querySelectorAll('#notifyStack .notify-card').forEach(card => {
         if (!activeIds.has(card.dataset.debtId)) {
@@ -3592,15 +5186,19 @@
     function pushFloatingNotification(alertItem) {
       const stack = document.getElementById('notifyStack');
       if (!stack) return;
-      if (stack.querySelector(`.notify-card[data-debt-id="${alertItem.id}"]`)) return;
+      const sid = String(alertItem.id);
+      if (stack.querySelector(`.notify-card[data-debt-id="${sid}"]`)) return;
 
       const card = document.createElement('div');
       card.className = `notify-card ${alertItem.status.code}`;
-      card.dataset.debtId = String(alertItem.id);
+      card.dataset.debtId = sid;
 
       const headerTitle = alertItem.status.code === 'overdue'
-        ? 'هشدار تاخیر در واریز قسط'
-        : (alertItem.status.code === 'today' ? 'یادآوری فوری: سررسید امروز' : 'یادآوری واریز قسط پیش‌رو');
+        ? (alertItem.isCheck ? 'هشدار چک معوق / برگشتی' : 'هشدار تاخیر در واریز قسط')
+        : (alertItem.status.code === 'today' ? 'یادآوری فوری: سررسید امروز' : (alertItem.isCheck ? 'یادآوری سررسید چک صادره' : 'یادآوری واریز قسط پیش‌رو'));
+
+      const actionLabel = alertItem.isCheck ? 'ثبت پاس شدن' : 'ثبت واریز';
+      const safeId = escapeHTML(sid);
 
       card.innerHTML = `
         <div class="notify-card-head">
@@ -3608,10 +5206,10 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
             <span>${headerTitle}</span>
           </div>
-          <button type="button" class="notify-close-btn" onclick="dismissFloatingNotification(${alertItem.id})" aria-label="بستن">&times;</button>
+          <button type="button" class="notify-close-btn" data-notify-id="${safeId}" onclick="dismissFloatingNotification(this.dataset.notifyId)" aria-label="بستن">&times;</button>
         </div>
         <div class="notify-card-body">
-          <div><strong>${alertItem.title}</strong> (${alertItem.type})</div>
+          <div><strong>${escapeHTML(alertItem.title)}</strong> (${escapeHTML(alertItem.type)})</div>
           <div class="meta-row">
             <span>تاریخ واریز: <strong>${alertItem.dueDate}</strong></span>
             <span class="badge ${alertItem.status.badge}">${alertItem.status.label}</span>
@@ -3622,8 +5220,8 @@
           </div>
         </div>
         <div class="notify-card-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="dismissFloatingNotification(${alertItem.id})">یادآوری بعداً</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="markPaidFromNotify(${alertItem.id})">ثبت واریز</button>
+          <button type="button" class="btn btn-outline btn-sm" data-notify-id="${safeId}" onclick="dismissFloatingNotification(this.dataset.notifyId)">یادآوری بعداً</button>
+          <button type="button" class="btn btn-success btn-sm" data-notify-id="${safeId}" data-is-check="${alertItem.isCheck ? '1' : '0'}" onclick="markPaidFromNotify(this.dataset.notifyId, this.dataset.isCheck === '1')">${actionLabel}</button>
         </div>
       `;
 
@@ -3631,17 +5229,23 @@
     }
 
     function dismissFloatingNotification(debtId) {
-      dismissedNotifyIds.add(debtId);
-      const card = document.querySelector(`#notifyStack .notify-card[data-debt-id="${debtId}"]`);
+      const sid = String(debtId);
+      dismissedNotifyIds.add(sid);
+      const card = document.querySelector(`#notifyStack .notify-card[data-debt-id="${sid}"]`);
       if (card) {
         card.classList.add('closing');
         setTimeout(() => card.remove(), 200);
       }
     }
 
-    function markPaidFromNotify(debtId) {
-      dismissFloatingNotification(debtId);
-      toggleDebtPaid(debtId);
+    function markPaidFromNotify(debtId, isCheck = false) {
+      const sid = String(debtId);
+      dismissFloatingNotification(sid);
+      if (isCheck) {
+        toggleCheckCleared(sid);
+      } else {
+        toggleDebtPaid(sid);
+      }
     }
 
     function sendBrowserNotification(alertItem) {
@@ -3669,8 +5273,9 @@
 
       let delay = 0;
       alerts.forEach(item => {
-        if (!dismissedNotifyIds.has(item.id) && (forceReshow || !shownNotifyIds.has(item.id))) {
-          shownNotifyIds.add(item.id);
+        const sid = String(item.id);
+        if (!dismissedNotifyIds.has(sid) && (forceReshow || !shownNotifyIds.has(sid))) {
+          shownNotifyIds.add(sid);
           setTimeout(() => {
             pushFloatingNotification(item);
             sendBrowserNotification(item);
@@ -3683,7 +5288,7 @@
     function toggleNotifyPopover(e) {
       if (e) e.stopPropagation();
       const pop = document.getElementById('notifyPopover');
-      pop.classList.toggle('open');
+      if (pop) pop.classList.toggle('open');
     }
 
     function closeNotifyPopover() {
@@ -3724,7 +5329,6 @@
       }
     });
 
-    
     // ==================== DAY / NIGHT THEME ENGINE ====================
     const THEME_STORAGE_KEY = 'personal_finance_theme_v1';
 
@@ -3998,15 +5602,78 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeJalaliPicker();
+        if (e.key === 'Escape') {
+          closeJalaliPicker();
+          closeSheetModal();
+          closeBackupModal();
+          closeEditTxModal();
+          closeLoanScheduleModal();
+          closeEditLoanModal();
+          closeEditCheckModal();
+          closeNotifyPopover();
+        }
       });
     }
 
     
     // ==================== GOOGLE SHEETS LIVE LINK & SYNC ENGINE ====================
-    const LINKED_SHEET_ID = '1RvuNLBtrAyU9E5AGCfVKvVznZpIgQBJB006rebN7bSU';
-    const LINKED_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1RvuNLBtrAyU9E5AGCfVKvVznZpIgQBJB006rebN7bSU/edit';
+    const SHEET_ID_STORAGE_KEY = 'personal_finance_sheet_id_v1';
     const WEBAPP_STORAGE_KEY = 'personal_finance_webapp_url_v1';
+
+    function extractSheetId(input) {
+      if (!input) return '';
+      const trimmed = String(input).trim();
+      const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match) return match[1];
+      if (/^[a-zA-Z0-9-_]{20,}$/.test(trimmed)) return trimmed;
+      return '';
+    }
+
+    function getLinkedSheetId() {
+      return localStorage.getItem(SHEET_ID_STORAGE_KEY) || '';
+    }
+
+    function updateSheetLinksUI() {
+      const id = getLinkedSheetId();
+      const url = id ? `https://docs.google.com/spreadsheets/d/${id}/edit` : '#';
+      const sideLink = document.getElementById('sidebarSheetLink');
+      const modalLink = document.getElementById('modalSheetLink');
+      const statusEl = document.getElementById('sheetConnStatus');
+      if (sideLink) sideLink.href = url;
+      if (modalLink) modalLink.href = url;
+      if (statusEl) {
+        statusEl.textContent = id ? 'گوگل‌شیت پیکربندی شده است' : 'گوگل‌شیت تنظیم نشده است';
+      }
+    }
+
+    function handleOpenSheetLink(e) {
+      const id = getLinkedSheetId();
+      if (!id) {
+        if (e) e.preventDefault();
+        openSheetModal();
+        showToast('ابتدا لینک یا شناسه گوگل‌شیت را وارد کنید.');
+        return false;
+      }
+      return true;
+    }
+
+    function saveSheetConfig() {
+      const raw = document.getElementById('sheetIdInput')?.value || '';
+      const id = extractSheetId(raw);
+      if (!raw.trim()) {
+        localStorage.removeItem(SHEET_ID_STORAGE_KEY);
+        updateSheetLinksUI();
+        showToast('شناسه گوگل‌شیت پاک شد.');
+        return;
+      }
+      if (!id) {
+        showToast('لینک یا شناسه گوگل‌شیت معتبر نیست.');
+        return;
+      }
+      localStorage.setItem(SHEET_ID_STORAGE_KEY, id);
+      updateSheetLinksUI();
+      showToast('شناسه گوگل‌شیت ذخیره شد.');
+    }
 
     const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -4017,11 +5684,17 @@
   (payload.transactions || []).forEach(function(t, i) {
     txSheet.appendRow([i + 1, t.date || '', t.desc || '', t.category || '', t.group || '', t.type || '', Number(t.amount) || 0]);
   });
-  var debtSheet = ss.getSheetByName('تعهدات و اقساط') || ss.insertSheet('تعهدات و اقساط');
-  debtSheet.clearContents();
-  debtSheet.appendRow(['ردیف', 'عنوان تعهد', 'نوع تعهد', 'تاریخ سررسید', 'مبلغ قسط (تومان)', 'باقیمانده کل (تومان)', 'نرخ سود (درصد)', 'یادآوری (روز قبل)', 'وضعیت پرداخت']);
-  (payload.debts || []).forEach(function(d, i) {
-    debtSheet.appendRow([i + 1, d.title || '', d.type || '', d.dueDate || '', Number(d.monthly) || 0, Number(d.totalRemaining) || 0, Number(d.rate) || 0, Number(d.remindDays) || 5, d.paid ? 'پرداخت‌شده' : 'پرداخت‌نشده']);
+  var loanSheet = ss.getSheetByName('وام‌ها') || ss.insertSheet('وام‌ها');
+  loanSheet.clearContents();
+  loanSheet.appendRow(['شناسه', 'عنوان', 'بانک', 'نوع', 'اصل وام', 'تاریخ دریافت', 'اولین قسط', 'تعداد اقساط', 'پرداخت‌شده', 'مبلغ قسط', 'نرخ سود', 'یادآوری']);
+  (payload.loans || []).forEach(function(l) {
+    loanSheet.appendRow([l.id || '', l.title || '', l.bank || '', l.type || '', Number(l.principal) || 0, l.receiveDate || '', l.firstDueDate || '', Number(l.totalMonths) || 12, Number(l.paidCount) || 0, Number(l.installmentAmount) || 0, Number(l.rate) || 0, Number(l.remindDays) || 5]);
+  });
+  var checkSheet = ss.getSheetByName('چک‌ها') || ss.insertSheet('چک‌ها');
+  checkSheet.clearContents();
+  checkSheet.appendRow(['شناسه', 'در وجه', 'شماره چک', 'بانک', 'مبلغ', 'تاریخ صدور', 'سررسید', 'یادآوری', 'وضعیت']);
+  (payload.checks || []).forEach(function(c) {
+    checkSheet.appendRow([c.id || '', c.payee || '', c.checkNumber || '', c.bank || '', Number(c.amount) || 0, c.issueDate || '', c.dueDate || '', Number(c.remindDays) || 7, c.status || 'pending']);
   });
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }`;
@@ -4032,9 +5705,12 @@
 
     function openSheetModal() {
       const modal = document.getElementById('sheetModal');
+      const sheetInput = document.getElementById('sheetIdInput');
       const urlInput = document.getElementById('sheetWebAppUrl');
       const snippetEl = document.getElementById('appsScriptSnippet');
+      if (sheetInput) sheetInput.value = getLinkedSheetId() ? `https://docs.google.com/spreadsheets/d/${getLinkedSheetId()}/edit` : '';
       if (urlInput) urlInput.value = getSheetWebAppUrl();
+      updateSheetLinksUI();
       if (snippetEl) snippetEl.textContent = APPS_SCRIPT_TEMPLATE;
       if (modal) modal.classList.add('open');
     }
@@ -4051,9 +5727,13 @@
     }
 
     function copyAppsScriptCode() {
-      navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE).then(() => {
-        showToast('کد اسکریپت گوگل در حافظه کپی شد.');
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE)
+          .then(() => showToast('کد اسکریپت گوگل در حافظه کپی شد.'))
+          .catch(() => showToast('کپی خودکار ممکن نشد؛ متن را از کادر زیر انتخاب و کپی کنید.'));
+      } else {
+        showToast('کپی خودکار ممکن نشد؛ متن را از کادر زیر انتخاب و کپی کنید.');
+      }
     }
 
     function parseCSVText(text) {
@@ -4094,7 +5774,9 @@
     }
 
     async function fetchSheetTabCSV(tabName) {
-      const url = `https://docs.google.com/spreadsheets/d/${LINKED_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+      const sheetId = getLinkedSheetId();
+      if (!sheetId) throw new Error('NO_SHEET_ID');
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
       const resp = await fetch(url, { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const txt = await resp.text();
@@ -4106,10 +5788,8 @@
 
     async function syncFromGoogleSheet(showFeedback = false) {
       try {
-        const [txRows, debtRows] = await Promise.all([
-          fetchSheetTabCSV('تراکنش‌ها'),
-          fetchSheetTabCSV('تعهدات و اقساط')
-        ]);
+        const txRows = await fetchSheetTabCSV('تراکنش‌ها');
+        const debtRows = [];
 
         const parsedTx = [];
         for (let i = 1; i < txRows.length; i++) {
@@ -4153,7 +5833,10 @@
         }
 
         if (parsedTx.length || parsedDebts.length) {
-          state = { transactions: parsedTx, debts: parsedDebts };
+          if (!showFeedback && state.updatedAt && (state.transactions.length || state.debts.length)) {
+            return false;
+          }
+          state = { transactions: parsedTx, debts: parsedDebts, updatedAt: Date.now() };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           showAllInstallmentNotifications(false);
@@ -4193,19 +5876,28 @@
     function init() {
       initTheme();
       attachJalaliPickers();
+      attachNumberFormatters();
       const today = getTodayJalali();
-      document.getElementById('todayDateInput').value = today;
+      const todayEl = document.getElementById('todayDateInput'); if (todayEl) todayEl.value = today;
       document.getElementById('txDate').value = today;
       syncTodayLabel();
 
       const catSelect = document.getElementById('txCategory');
       catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.name}">${c.name} (${c.group})</option>`).join('');
 
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
+      const sidebarNav = document.querySelector('.sidebar-nav');
+      if (sidebarNav) {
+        sidebarNav.addEventListener('click', (e) => {
+          const btn = e.target.closest('.nav-tab');
+          if (btn && btn.dataset.tab) {
+            switchTab(btn.dataset.tab);
+          }
+        });
+      }
 
+      updateSheetLinksUI();
       loadState();
+      syncAllLoansToDebts();
       renderAll();
       setTimeout(() => showAllInstallmentNotifications(false), 350);
       syncFromGoogleSheet(false);
