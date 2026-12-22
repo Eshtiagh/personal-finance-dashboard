@@ -1,0 +1,14 @@
+{
+  "name": "personal-finance-dashboard-android",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepare:web": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); for(const f of ['index.html','manifest.json','sw.js']) if(fs.existsSync(f)) fs.copyFileSync(f,'www/'+f); if(fs.existsSync('icons')){fs.mkdirSync('www/icons',{recursive:true}); for(const i of fs.readdirSync('icons')) fs.copyFileSync('icons/'+i,'www/icons/'+i);} \"",
+    "cap:sync": "npm run prepare:web && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "ir.eshtiagh.personalfinance",
+  "appName": "مدیریت مالی شخصی",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
