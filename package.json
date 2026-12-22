@@ -1,0 +1,26 @@
+{
+  "name": "finance-dashboard",
+  "version": "1.0.0",
+  "description": "داشبورد تحت وب تک‌فایلی و راست‌به‌چپ چین برای مدیریت مالی شخصی بر پایه **قانون ۵۰/۳۰/۲۰**، تقویم شمسی، ثبت هوشمند متنی و صوتی فارسی، مدیریت یکپارچه وام‌ها و چک‌های صادره، نمودارهای تحلیلی، پشتیبان‌گیری چندفرمته (`.xlsx`، `.bak`، `.json`) و **همگام‌سازی دوطرفه با گوگل‌شیت**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eshtiagh/personal-finance-dashboard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/eshtiagh/personal-finance-dashboard/issues"
+  },
+  "homepage": "https://github.com/eshtiagh/personal-finance-dashboard#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}
