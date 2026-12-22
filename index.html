@@ -981,7 +981,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      z-index: 950;
+      z-index: 1500;
       pointer-events: none;
     }
 
@@ -1649,12 +1649,12 @@
       border-radius: 12px;
       font-size: 13.5px;
       font-weight: 500;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
       opacity: 0;
       pointer-events: none;
       transform: translateY(12px);
       transition: all 0.25s ease;
-      z-index: 999;
+      z-index: 2000;
     }
     #toast.show { opacity: 1; transform: translateY(0); }
 
@@ -2390,14 +2390,18 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <button type="button" class="btn btn-success btn-sm" onclick="saveSheetWebAppUrl()">ذخیره لینک دوطرفه</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createAndFormatGoogleSheet()">ساخت خودکار گوگل‌شیت و قالب‌بندی</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="pushToGoogleSheet(true)">ارسال داده‌های فعلی به شیت</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="copyAppsScriptCode()">کپی کد اسکریپت گوگل</button>
         </div>
         <details>
-          <summary style="font-size:12.5px; color:var(--primary-accent); cursor:pointer; font-weight:700;">راهنمای فعال‌سازی ارسال دوطرفه (افزونه‌ها ← اسکریپت)</summary>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">
-            در گوگل‌شیت خود از منوی بالا به مسیر <strong>افزونه‌ها ← اسکریپت برنامه</strong> بروید، کد زیر را قرار دهید، گزینه استقرار به عنوان وب‌اپ با دسترسی همگانی را بزنید و لینک خروجی را در کادر بالا ذخیره کنید:
-          </p>
+          <summary style="font-size:12.5px; color:var(--primary-accent); cursor:pointer; font-weight:700;">راهنمای جامع ساخت خودکار گوگل‌شیت و اتصال دوطرفه</summary>
+          <ol style="font-size:12px; color:var(--text-muted); margin:8px 18px 6px 0; line-height:1.9;">
+            <li>به <strong>script.google.com</strong> بروید، یک پروژه جدید بسازید و کد زیر را کپی کنید.</li>
+            <li>از منوی <strong>Deploy → New deployment → Web app</strong> را انتخاب کنید (Execute as: <strong>Me</strong>، Who has access: <strong>Anyone</strong>) و لینک <code>.../exec</code> را در کادر بالا ذخیره کنید.</li>
+            <li>دکمه <strong>«ساخت خودکار گوگل‌شیت و قالب‌بندی»</strong> را بزنید تا شیت با ۵ برگه راست‌به‌چین، فرمول‌ها و لیست‌های کشویی یکتا ساخته شود.</li>
+            <li>شناسه یا لینک شیت ساخته‌شده را در کادر بالا قرار دهید تا دریافت/ارسال دوطرفه فعال بماند.</li>
+          </ol>
           <pre class="code-snippet-box" id="appsScriptSnippet"></pre>
         </details>
       </div>
@@ -5675,28 +5679,284 @@
       showToast('شناسه گوگل‌شیت ذخیره شد.');
     }
 
-    const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var payload = JSON.parse(e.postData.contents);
-  var txSheet = ss.getSheetByName('تراکنش‌ها') || ss.insertSheet('تراکنش‌ها');
-  txSheet.clearContents();
-  txSheet.appendRow(['ردیف', 'تاریخ', 'شرح', 'دسته‌بندی', 'گروه بودجه', 'نوع تراکنش', 'مبلغ (تومان)']);
-  (payload.transactions || []).forEach(function(t, i) {
-    txSheet.appendRow([i + 1, t.date || '', t.desc || '', t.category || '', t.group || '', t.type || '', Number(t.amount) || 0]);
+    const APPS_SCRIPT_TEMPLATE = `const SHEET_NAMES = {
+  summary: 'خلاصه مالی',
+  transactions: 'تراکنش‌ها',
+  loans: 'وام‌ها',
+  checks: 'چک‌ها',
+  lists: 'فهرست‌ها و تنظیمات'
+};
+
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    const ss = params.sheetId
+      ? SpreadsheetApp.openById(params.sheetId)
+      : SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) return jsonOut_({ ok: false, error: 'NO_SPREADSHEET' });
+
+    const data = {
+      ok: true,
+      spreadsheetId: ss.getId(),
+      spreadsheetUrl: ss.getUrl(),
+      updatedAt: Number(PropertiesService.getScriptProperties().getProperty('LAST_UPDATED_AT') || Date.now()),
+      summary: readSummary_(ss.getSheetByName(SHEET_NAMES.summary)),
+      transactions: readTransactions_(ss.getSheetByName(SHEET_NAMES.transactions)),
+      loans: readLoans_(ss.getSheetByName(SHEET_NAMES.loans)),
+      checks: readChecks_(ss.getSheetByName(SHEET_NAMES.checks)),
+      lists: readLists_(ss.getSheetByName(SHEET_NAMES.lists))
+    };
+    return jsonOut_(data);
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const raw = (e && e.postData && e.postData.contents) || '{}';
+    const payload = JSON.parse(raw);
+    const action = payload.action || 'sync';
+
+    let ss = null;
+    if (action === 'bootstrap' || payload.createNew) {
+      const title = payload.sheetTitle || ('مدیریت مالی شخصی - ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Tehran', 'yyyy-MM-dd'));
+      ss = SpreadsheetApp.create(title);
+      PropertiesService.getScriptProperties().setProperty('DEFAULT_SHEET_ID', ss.getId());
+    } else if (payload.sheetId) {
+      ss = SpreadsheetApp.openById(payload.sheetId);
+    } else {
+      const savedId = PropertiesService.getScriptProperties().getProperty('DEFAULT_SHEET_ID');
+      ss = SpreadsheetApp.getActiveSpreadsheet() || (savedId ? SpreadsheetApp.openById(savedId) : null);
+      if (!ss) {
+        ss = SpreadsheetApp.create('مدیریت مالی شخصی');
+        PropertiesService.getScriptProperties().setProperty('DEFAULT_SHEET_ID', ss.getId());
+      }
+    }
+
+    ensureTemplateStructure_(ss, payload);
+    writeAllData_(ss, payload);
+    applyDropdownRules_(ss);
+
+    const nowTs = Number(payload.updatedAt || Date.now());
+    PropertiesService.getScriptProperties().setProperty('LAST_UPDATED_AT', String(nowTs));
+
+    return jsonOut_({
+      ok: true,
+      action: action,
+      spreadsheetId: ss.getId(),
+      spreadsheetUrl: ss.getUrl(),
+      updatedAt: nowTs
+    });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function ensureTemplateStructure_(ss, payload) {
+  const order = [
+    SHEET_NAMES.summary,
+    SHEET_NAMES.transactions,
+    SHEET_NAMES.loans,
+    SHEET_NAMES.checks,
+    SHEET_NAMES.lists
+  ];
+  const sheetsMap = {};
+  order.forEach((name, idx) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) {
+      sh = idx === 0 && ss.getSheets().length > 0 ? ss.getSheets()[0].setName(name) : ss.insertSheet(name);
+    }
+    sh.setRightToLeft(true);
+    sh.setFrozenRows(1);
+    sheetsMap[name] = sh;
   });
-  var loanSheet = ss.getSheetByName('وام‌ها') || ss.insertSheet('وام‌ها');
-  loanSheet.clearContents();
-  loanSheet.appendRow(['شناسه', 'عنوان', 'بانک', 'نوع', 'اصل وام', 'تاریخ دریافت', 'اولین قسط', 'تعداد اقساط', 'پرداخت‌شده', 'مبلغ قسط', 'نرخ سود', 'یادآوری']);
-  (payload.loans || []).forEach(function(l) {
-    loanSheet.appendRow([l.id || '', l.title || '', l.bank || '', l.type || '', Number(l.principal) || 0, l.receiveDate || '', l.firstDueDate || '', Number(l.totalMonths) || 12, Number(l.paidCount) || 0, Number(l.installmentAmount) || 0, Number(l.rate) || 0, Number(l.remindDays) || 5]);
+
+  // Style headers
+  order.forEach(name => {
+    const sh = sheetsMap[name];
+    const lastCol = Math.max(sh.getLastColumn(), 1);
+    const hdr = sh.getRange(1, 1, 1, Math.max(lastCol, 7));
+    hdr.setBackground('#1E3A5F');
+    hdr.setFontColor('#FFFFFF');
+    hdr.setFontWeight('bold');
   });
-  var checkSheet = ss.getSheetByName('چک‌ها') || ss.insertSheet('چک‌ها');
-  checkSheet.clearContents();
-  checkSheet.appendRow(['شناسه', 'در وجه', 'شماره چک', 'بانک', 'مبلغ', 'تاریخ صدور', 'سررسید', 'یادآوری', 'وضعیت']);
-  (payload.checks || []).forEach(function(c) {
-    checkSheet.appendRow([c.id || '', c.payee || '', c.checkNumber || '', c.bank || '', Number(c.amount) || 0, c.issueDate || '', c.dueDate || '', Number(c.remindDays) || 7, c.status || 'pending']);
+
+  // Populate lists tab if empty or provided
+  const listsSh = sheetsMap[SHEET_NAMES.lists];
+  const defaultLists = payload.lists || {
+    categories: ['حقوق و درآمد','قسط وام','چک صادره','خرید اقساطی','مسکن و قبوض','خرید روزمره و سوپرمارکت','حمل‌ونقل','سلامت و درمان','آموزش','خوراک و رستوران','خرید و پوشاک','تفریح و سرگرمی','اشتراک‌ها و خدمات','بهداشت و مراقبت شخصی','هدایا و خیریه','سایر','سرمایه‌گذاری','پس‌انداز'],
+    groups: ['منابع ورودی','نیازهای ضروری','تعهدات مالی و بدهی‌ها','خواسته‌ها و سبک زندگی','پس‌انداز و سرمایه‌گذاری'],
+    types: ['درآمد','هزینه','تعهد','پس‌انداز'],
+    loanTypes: ['مرابحه','قرض‌الحسنه','مسکن','خودرو','خرید کالا','سایر'],
+    checkStatuses: ['در جریان (پاس‌نشده)','پاس‌شده','برگشتی','عودت / ابطال‌شده'],
+    scopes: ['ماه جاری مبنا','کل تاریخچه']
+  };
+  writeLists_(listsSh, defaultLists);
+}
+
+function writeAllData_(ss, payload) {
+  // 1. Summary
+  const sumSh = ss.getSheetByName(SHEET_NAMES.summary);
+  const meta = payload.meta || {};
+  const sumHeaders = ['شاخص', 'مقدار', 'واحد / توضیح'];
+  const sumRows = [
+    ['مبنای گزارش', meta.scopeLabel || 'ماه جاری مبنا', 'ماه جاری مبنا / کل تاریخچه'],
+    ['تاریخ مبنا', meta.todayLabel || '', 'تاریخ شمسی مبنا'],
+    ['جمع درآمدها', '=SUMIF(\'تراکنش‌ها\'!F2:F500,"درآمد",\'تراکنش‌ها\'!G2:G500)', 'تومان'],
+    ['نیازهای ضروری', '=SUMIF(\'تراکنش‌ها\'!E2:E500,"نیازهای ضروری",\'تراکنش‌ها\'!G2:G500)', 'تومان'],
+    ['خواسته‌ها و سبک زندگی', '=SUMIF(\'تراکنش‌ها\'!E2:E500,"خواسته‌ها و سبک زندگی",\'تراکنش‌ها\'!G2:G500)', 'تومان'],
+    ['تعهدات مالی و بدهی‌ها', '=SUMIF(\'تراکنش‌ها\'!E2:E500,"تعهدات مالی و بدهی‌ها",\'تراکنش‌ها\'!G2:G500)', 'تومان'],
+    ['پس‌انداز و سرمایه‌گذاری', '=SUMIF(\'تراکنش‌ها\'!E2:E500,"پس‌انداز و سرمایه‌گذاری",\'تراکنش‌ها\'!G2:G500)', 'تومان'],
+    ['جمع اقساط ماهانه وام‌ها', '=SUM(\'وام‌ها\'!J2:J200)', 'تومان'],
+    ['مانده کل اقساط وام‌ها', '=SUM(\'وام‌ها\'!L2:L200)', 'تومان'],
+    ['جمع چک‌های در جریان', '=SUMIF(\'چک‌ها\'!H2:H500,"در جریان (پاس‌نشده)",\'چک‌ها\'!E2:E500)', 'تومان'],
+    ['تراز خالص (مازاد / کسری)', '=B4-(B6+B7+B8)', 'تومان'],
+    ['نسبت اقساط به درآمد (DTI)', '=IF(B4>0,(B8/B4)*100,0)', 'درصد']
+  ];
+  replaceTable_(sumSh, sumHeaders, sumRows);
+
+  // 2. Transactions
+  const txSh = ss.getSheetByName(SHEET_NAMES.transactions);
+  const txHeaders = ['ردیف', 'تاریخ', 'شرح', 'دسته‌بندی', 'گروه بودجه', 'نوع', 'مبلغ (تومان)'];
+  const txRows = (payload.transactions || []).map((t, i) => [
+    i + 1, t.date || '', t.desc || '', t.category || '', t.group || '', t.type || '', Number(t.amount) || 0
+  ]);
+  replaceTable_(txSh, txHeaders, txRows);
+
+  // 3. Loans
+  const loanSh = ss.getSheetByName(SHEET_NAMES.loans);
+  const loanHeaders = [
+    'ردیف', 'عنوان', 'بانک', 'نوع', 'مبلغ اصل وام (تومان)', 'تاریخ دریافت',
+    'کل اقساط', 'پرداخت‌شده (قسط)', 'باقی‌مانده (قسط)', 'مبلغ قسط (تومان)',
+    'پرداخت‌شده (تومان)', 'مانده کل (تومان)', 'نرخ سود (٪)', 'سررسید بعدی'
+  ];
+  const loanRows = (payload.loans || []).map((l, i) => {
+    const total = Number(l.totalMonths) || 0;
+    const paid = Number(l.paidCount) || 0;
+    const inst = Number(l.installmentAmount) || 0;
+    const rem = Math.max(0, total - paid);
+    return [
+      i + 1, l.title || '', l.bank || '', l.type || '', Number(l.principal) || 0,
+      l.receiveDate || '', total, paid, rem, inst, paid * inst, rem * inst,
+      Number(l.rate) || 0, l.nextDueDate || ''
+    ];
   });
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  replaceTable_(loanSh, loanHeaders, loanRows);
+
+  // 4. Checks
+  const chkSh = ss.getSheetByName(SHEET_NAMES.checks);
+  const chkHeaders = ['ردیف', 'در وجه', 'شماره چک', 'بانک', 'مبلغ (تومان)', 'تاریخ صدور', 'تاریخ سررسید', 'وضعیت'];
+  const chkRows = (payload.checks || []).map((c, i) => [
+    i + 1, c.payee || '', c.checkNumber || '', c.bank || '',
+    Number(c.amount) || 0, c.issueDate || '', c.dueDate || '',
+    c.statusLabel || c.status || 'در جریان (پاس‌نشده)'
+  ]);
+  replaceTable_(chkSh, chkHeaders, chkRows);
+}
+
+function writeLists_(sh, lists) {
+  const headers = ['دسته‌بندی استاندارد', 'گروه بودجه', 'نوع تراکنش', 'نوع وام', 'وضعیت چک', 'بازه گزارش'];
+  const cols = [
+    uniqueArr_(lists.categories),
+    uniqueArr_(lists.groups),
+    uniqueArr_(lists.types),
+    uniqueArr_(lists.loanTypes),
+    uniqueArr_(lists.checkStatuses),
+    uniqueArr_(lists.scopes)
+  ];
+  const maxLen = Math.max(...cols.map(c => c.length));
+  const rows = [];
+  for (let i = 0; i < maxLen; i++) {
+    rows.push(cols.map(c => c[i] || ''));
+  }
+  replaceTable_(sh, headers, rows);
+}
+
+function applyDropdownRules_(ss) {
+  const listsSh = ss.getSheetByName(SHEET_NAMES.lists);
+  if (!listsSh) return;
+  const setRule = (sh, rangeA1, srcRangeA1) => {
+    if (!sh) return;
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInRange(listsSh.getRange(srcRangeA1), true)
+      .setAllowInvalid(false)
+      .build();
+    sh.getRange(rangeA1).setDataValidation(rule);
+  };
+  setRule(ss.getSheetByName(SHEET_NAMES.transactions), 'D2:D500', 'A2:A19');
+  setRule(ss.getSheetByName(SHEET_NAMES.transactions), 'E2:E500', 'B2:B6');
+  setRule(ss.getSheetByName(SHEET_NAMES.transactions), 'F2:F500', 'C2:C5');
+  setRule(ss.getSheetByName(SHEET_NAMES.loans), 'D2:D200', 'D2:D7');
+  setRule(ss.getSheetByName(SHEET_NAMES.checks), 'H2:H500', 'E2:E5');
+  setRule(ss.getSheetByName(SHEET_NAMES.summary), 'B2', 'F2:F3');
+}
+
+function replaceTable_(sh, headers, rows) {
+  sh.clearContents();
+  sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+  if (rows.length) sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  sh.getRange(1, 1, 1, headers.length).setBackground('#1E3A5F').setFontColor('#FFFFFF').setFontWeight('bold');
+}
+
+function uniqueArr_(arr) {
+  const seen = {};
+  return (arr || []).map(x => String(x || '').trim()).filter(x => x && !seen[x] && (seen[x] = true));
+}
+
+function readSummary_(sh) {
+  if (!sh) return [];
+  const v = sh.getDataRange().getValues();
+  return v.slice(1).map(r => ({ key: r[0], value: r[1], note: r[2] || '' }));
+}
+
+function readTransactions_(sh) {
+  if (!sh) return [];
+  const v = sh.getDataRange().getValues();
+  return v.slice(1).filter(r => r[2] || r[6]).map((r, i) => ({
+    id: 'gs_tx_' + (i + 1), date: String(r[1] || ''), desc: String(r[2] || ''),
+    category: String(r[3] || 'سایر'), group: String(r[4] || 'خواسته‌ها و سبک زندگی'),
+    type: String(r[5] || 'هزینه'), amount: Number(r[6]) || 0
+  }));
+}
+
+function readLoans_(sh) {
+  if (!sh) return [];
+  const v = sh.getDataRange().getValues();
+  return v.slice(1).filter(r => r[1]).map((r, i) => ({
+    id: 'gs_loan_' + (i + 1), title: String(r[1] || ''), bank: String(r[2] || ''),
+    type: String(r[3] || 'سایر'), principal: Number(r[4]) || 0, receiveDate: String(r[5] || ''),
+    totalMonths: Number(r[6]) || 1, paidCount: Number(r[7]) || 0,
+    installmentAmount: Number(r[9]) || 0, rate: Number(r[12]) || 0, nextDueDate: String(r[13] || '')
+  }));
+}
+
+function readChecks_(sh) {
+  if (!sh) return [];
+  const v = sh.getDataRange().getValues();
+  return v.slice(1).filter(r => r[1]).map((r, i) => ({
+    id: 'gs_chk_' + (i + 1), payee: String(r[1] || ''), checkNumber: String(r[2] || ''),
+    bank: String(r[3] || ''), amount: Number(r[4]) || 0, issueDate: String(r[5] || ''),
+    dueDate: String(r[6] || ''), status: String(r[7] || 'در جریان (پاس‌نشده)')
+  }));
+}
+
+function readLists_(sh) {
+  if (!sh) return {};
+  const v = sh.getDataRange().getValues();
+  const pick = col => v.slice(1).map(r => r[col]).filter(x => x !== '' && x !== null && x !== undefined);
+  return {
+    categories: pick(0), groups: pick(1), types: pick(2),
+    loanTypes: pick(3), checkStatuses: pick(4), scopes: pick(5)
+  };
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }`;
 
     function getSheetWebAppUrl() {
@@ -5836,7 +6096,13 @@
           if (!showFeedback && state.updatedAt && (state.transactions.length || state.debts.length)) {
             return false;
           }
-          state = { transactions: parsedTx, debts: parsedDebts, updatedAt: Date.now() };
+          state = {
+            transactions: parsedTx,
+            debts: parsedDebts,
+            loans: Array.isArray(state.loans) ? state.loans : [],
+            checks: Array.isArray(state.checks) ? state.checks : [],
+            updatedAt: Date.now()
+          };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           showAllInstallmentNotifications(false);
@@ -5864,11 +6130,61 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(state)
+          body: JSON.stringify({
+            action: 'sync',
+            updatedAt: state.updatedAt || Date.now(),
+            meta: {
+              scopeLabel: getDashboardMonthScope() === 'all' ? 'کل تاریخچه' : 'ماه جاری مبنا',
+              todayLabel: document.getElementById('todayDateInput')?.value || getTodayJalali()
+            },
+            transactions: state.transactions || [],
+            loans: (state.loans || []).map(l => ({ ...l, nextDueDate: getLoanComputed(l).nextDueDate })),
+            checks: (state.checks || []).map(c => ({ ...c, statusLabel: getCheckStatus(c).label }))
+          })
         });
         if (showFeedback) showToast('داده‌های فعلی به گوگل‌شیت ارسال شد.');
       } catch (e) {
         if (showFeedback) showToast('خطا در ارسال اطلاعات به گوگل‌شیت.');
+      }
+    }
+
+    async function createAndFormatGoogleSheet() {
+      const webAppUrl = getSheetWebAppUrl();
+      if (!webAppUrl) {
+        showToast('ابتدا لینک وب‌اپ اسکریپت گوگل را در کادر بالا ذخیره کنید.');
+        return;
+      }
+      const payload = {
+        action: 'bootstrap',
+        createNew: true,
+        sheetTitle: 'مدیریت مالی شخصی - ' + toEnDigits(getTodayJalali()).replace(/\//g, '-'),
+        updatedAt: state.updatedAt || Date.now(),
+        meta: {
+          scopeLabel: getDashboardMonthScope() === 'all' ? 'کل تاریخچه' : 'ماه جاری مبنا',
+          todayLabel: document.getElementById('todayDateInput')?.value || getTodayJalali()
+        },
+        transactions: state.transactions || [],
+        loans: (state.loans || []).map(l => ({ ...l, nextDueDate: getLoanComputed(l).nextDueDate })),
+        checks: (state.checks || []).map(c => ({ ...c, statusLabel: getCheckStatus(c).label })),
+        lists: {
+          categories: CATEGORIES.map(c => c.name),
+          groups: ['منابع ورودی', 'نیازهای ضروری', 'تعهدات مالی و بدهی‌ها', 'خواسته‌ها و سبک زندگی', 'پس‌انداز و سرمایه‌گذاری'],
+          types: ['درآمد', 'هزینه', 'تعهد', 'پس‌انداز'],
+          loanTypes: ['مرابحه', 'قرض‌الحسنه', 'مسکن', 'خودرو', 'خرید کالا', 'سایر'],
+          checkStatuses: ['در جریان (پاس‌نشده)', 'پاس‌شده', 'برگشتی', 'عودت / ابطال‌شده'],
+          scopes: ['ماه جاری مبنا', 'کل تاریخچه']
+        }
+      };
+      try {
+        await fetch(webAppUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        showToast('درخواست ساخت و قالب‌بندی گوگل‌شیت ارسال شد؛ پس از چند ثانیه از گوگل‌درایو لینک را بررسی کنید.');
+      } catch (e) {
+        showToast('خطا در ارسال درخواست ساخت گوگل‌شیت.');
       }
     }
 
